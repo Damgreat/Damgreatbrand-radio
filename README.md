@@ -20,9 +20,9 @@ npx serve .
 
 Static site — deploy the repository root to Vercel (framework preset: Other, no build command).
 
-Live: https://damgreatbrand-book-radio.vercel.app
+Live: https://damgreatbrand-radio.vercel.app
 
 ## Notes
 
 - Streaming, accounts, payments, email, and database integrations are labelled in the site (Admin → Integrations) and need provider credentials/backend to go production-live.
-- Hero images are currently served from the Vercel deployment; book covers load from Project Gutenberg.
+- Hero images are embedded in assets/app.js; book covers load from Project Gutenberg.
