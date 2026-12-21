@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="DAMGREATBRAND Book Radio — Where Books, Authors & Readers Connect. Live literary radio, author interviews, books, episodes and events.">
+<link rel="icon" href="data:,">
+<title>DAMGREATBRAND Book Radio — Where Books, Authors &amp; Readers Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <button class="iconbtn" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <button class="logo" data-go="home" aria-label="DAMGREATBRAND Book Radio — home">
+      <span class="brand">DAMGREAT<b>BRAND</b></span>
+      <span class="sub">Book Radio — where books, authors &amp; readers connect</span>
+    </button>
+    <div class="topright">
+      <button class="searchpill" id="searchToggle" aria-label="Search Book Radio">⌕ <span class="hideS">Search</span> <kbd>⌘K</kbd></button>
+      <button class="topbtn hideS" data-go="login" id="loginBtn">Login</button>
+      <button class="topbtn hideS" data-go="signup" id="signupBtn">Sign Up</button>
+      <button class="listenbtn" data-go="live">▶ Listen Live</button>
+    </div>
+  </div>
+  <nav class="mainnav" aria-label="Main" id="mainnav"></nav>
+  <div class="searchmodal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search Book Radio"><div class="searchbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><p class="eyebrow" style="margin:0">Search Book Radio</p><button class="pbtn" id="searchClose" aria-label="Close search" style="background:none;border:0;color:#fff;font-size:22px;width:44px;height:44px">✕</button></div><input id="searchInput" type="search" placeholder="Search books, authors, shows, episodes, articles…" aria-label="Search Book Radio" autocomplete="off" style="margin-top:14px"><p class="searchhint">Grouped results as you type. Press Enter for the full search page, Esc to close.</p><div class="searchresults" id="searchResults" role="listbox" aria-label="Search results"></div></div></div>
+  <div class="mega" id="mega" aria-label="All sections"></div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <button class="logo" data-go="home" aria-label="DAMGREATBRAND Book Radio — home">
+          <span class="brand">DAMGREAT<b>BRAND</b></span>
+          <span class="sub">Book Radio — where books, authors &amp; readers connect</span>
+        </button>
+        <p style="line-height:1.65">Live literary radio, classic readings, author spotlights and book clubs — building toward reading hubs from Lagos and Osogbo to London and New York.</p>
+        <div class="btnrow"><button class="btn small gold" data-go="live">▶ Listen Live</button>
+        <button class="btn small ghost" data-go="get-featured">Get Featured</button></div>
+      </div>
+      <div><h3>Quick Links</h3>
+        <button data-go="home">Homepage</button><button data-go="live">Listen Live</button>
+        <button data-go="shows">Shows</button><button data-go="schedule">Schedule</button>
+        <button data-go="books">Book Collection</button><button data-go="authors">Author Directory</button>
+        <button data-go="news">Magazine</button><button data-go="membership">Membership</button></div>
+      <div><h3>For Authors</h3>
+        <button data-go="for-authors">Submit Your Book</button><button data-go="get-featured">Get Featured</button>
+        <button data-go="book-interview">Book an Interview</button><button data-go="author-services">Author Services</button>
+        <button data-go="trailers">Book Trailers</button><button data-go="for-publishers">For Publishers</button>
+        <button data-go="author-dash">Author Dashboard</button></div>
+      <div><h3>Network</h3>
+        <button data-go="partners">Partners</button><button data-go="press">Press &amp; Updates</button>
+        <button data-go="media-kit">Media Kit</button><button data-go="community">Community</button>
+        <button data-go="clubs">Book Clubs</button><button data-go="events">Events</button>
+        <button data-go="about">About &amp; Editorial</button></div>
+      <div><h3>Connect</h3>
+        <button data-go="contact:editorial">Editorial Desk</button><button data-go="contact:support">Support</button>
+        <button data-go="contact:partnerships">Partnerships</button><button data-go="contact:press">Press</button>
+        <p style="line-height:1.6;font-size:15px">Official email &amp; phone: <em>to be confirmed and published here</em>.</p>
+        <button data-go="privacy">Privacy Policy</button><button data-go="terms">Terms of Use</button></div>
+    </div>
+    <p class="fine">© 2026 DAMGREATBRAND Book Radio. The author and book catalogue features public-domain classics sourced from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a> (metadata via its catalogue records / Gutendex), cross-checked with <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>. Covers are the Project Gutenberg cover images. Reading sessions and episode concepts are programme plans, not past broadcasts; live streaming, accounts and payments connect through the integrations in the Admin dashboard.</p>
+  </div>
+</footer>
+
+<div class="bottomnav" aria-label="Mobile">
+  <nav id="bottomnav"></nav>
+</div>
+
+<div class="player" id="player" aria-label="Live radio player">
+  <div class="player-in">
+    <button class="pplay" id="pPlay" aria-label="Play live radio">▶</button>
+    <div class="pmeta">
+      <b id="pTitle">Classics Spotlight — demo stream</b>
+      <small id="pSub">Host to be announced · Featured author Jane Austen · “Pride and Prejudice”</small>
+    </div>
+    <span class="livebadge"><i></i>Live</span><span class="demobadge" id="pDemo">Demo stream</span>
+    <div class="wave" id="pWave" aria-hidden="true"></div>
+    <button class="pbtn" id="pMute" aria-label="Mute">🔊</button>
+    <input type="range" id="pVol" min="0" max="100" value="70" aria-label="Volume">
+    <button class="pbtn" id="pFav" aria-label="Favorite this program">♡</button>
+    <button class="pbtn" id="pMin" aria-label="Minimize player" aria-expanded="true">–</button>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modalbox" id="modalbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<audio id="streamAudio" preload="none"></audio>
+<script src="assets/app.js"></script>
+</body>
+</html>
