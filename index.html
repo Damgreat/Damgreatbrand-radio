@@ -9,7 +9,7 @@
 <title>DAMGREATBRAND Book Radio — Where Books, Authors &amp; Readers Connect</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -20,14 +20,14 @@
       <span class="brand">DAMGREAT<b>BRAND</b></span>
       <span class="sub">Book Radio — where books, authors &amp; readers connect</span>
     </button>
+    <nav class="mainnav" aria-label="Main" id="mainnav"></nav>
     <div class="topright">
       <button class="searchpill" id="searchToggle" aria-label="Search Book Radio">⌕ <span class="hideS">Search</span> <kbd>⌘K</kbd></button>
-      <button class="topbtn hideS" data-go="login" id="loginBtn">Login</button>
-      <button class="topbtn hideS" data-go="signup" id="signupBtn">Sign Up</button>
+      <button class="topbtn" data-go="login" id="loginBtn">Login</button>
+      <button class="topbtn" data-go="signup" id="signupBtn">Sign Up</button>
       <button class="listenbtn" data-go="live">▶ Listen Live</button>
     </div>
   </div>
-  <nav class="mainnav" aria-label="Main" id="mainnav"></nav>
   <div class="searchmodal" id="searchModal" role="dialog" aria-modal="true" aria-label="Search Book Radio"><div class="searchbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><p class="eyebrow" style="margin:0">Search Book Radio</p><button class="pbtn" id="searchClose" aria-label="Close search" style="background:none;border:0;color:#fff;font-size:22px;width:44px;height:44px">✕</button></div><input id="searchInput" type="search" placeholder="Search books, authors, shows, episodes, articles…" aria-label="Search Book Radio" autocomplete="off" style="margin-top:14px"><p class="searchhint">Grouped results as you type. Press Enter for the full search page, Esc to close.</p><div class="searchresults" id="searchResults" role="listbox" aria-label="Search results"></div></div></div>
   <div class="mega" id="mega" aria-label="All sections"></div>
 </header>
@@ -64,7 +64,14 @@
       <div><h3>Connect</h3>
         <button data-go="contact:editorial">Editorial Desk</button><button data-go="contact:support">Support</button>
         <button data-go="contact:partnerships">Partnerships</button><button data-go="contact:press">Press</button>
-        <p style="line-height:1.6;font-size:15px">Official email &amp; phone: <em>to be confirmed and published here</em>.</p>
+        <p style="line-height:1.6;font-size:16.5px">Official email &amp; phone: <em>to be confirmed and published here</em>.</p>
+        <div class="iconrow">
+          <button data-go="contact:editorial" aria-label="Email the editorial desk">✉</button>
+          <button data-go="live" aria-label="Listen live">▶</button>
+          <button data-go="episodes" aria-label="Podcast episodes">♫</button>
+          <button data-go="community" aria-label="Community">◎</button>
+        </div>
+        <button data-go="login">Login</button><button data-go="signup">Sign Up</button>
         <button data-go="privacy">Privacy Policy</button><button data-go="terms">Terms of Use</button></div>
     </div>
     <p class="fine">© 2026 DAMGREATBRAND Book Radio. The author and book catalogue features public-domain classics sourced from <a href="https://www.gutenberg.org" target="_blank" rel="noopener">Project Gutenberg</a> (metadata via its catalogue records / Gutendex), cross-checked with <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>. Covers are the Project Gutenberg cover images. Reading sessions and episode concepts are programme plans, not past broadcasts; live streaming, accounts and payments connect through the integrations in the Admin dashboard.</p>
@@ -77,20 +84,26 @@
 
 <div class="player" id="player" aria-label="Live radio player">
   <div class="player-in">
-    <button class="pplay" id="pPlay" aria-label="Play live radio">▶</button>
-    <div class="pmeta">
-      <b id="pTitle">Classics Spotlight — demo stream</b>
-      <small id="pSub">Host to be announced · Featured author Jane Austen · “Pride and Prejudice”</small>
+    <div class="player-top">
+      <div class="pmeta">
+        <span class="livedot"><i></i>Live · <span id="pDemo">Demo stream</span></span>
+        <b id="pTitle">Classics Spotlight — demo stream</b>
+        <small id="pSub">Host to be announced · Featured author Jane Austen · “Pride and Prejudice”</small>
+      </div>
+      <button class="pplay" id="pPlay" aria-label="Play live radio">▶</button>
     </div>
-    <span class="livebadge"><i></i>Live</span><span class="demobadge" id="pDemo">Demo stream</span>
+    <div class="player-controls">
+      <button class="pbtn" id="pMute" aria-label="Mute">🔊</button>
+      <input type="range" id="pVol" min="0" max="100" value="70" aria-label="Volume">
+      <button class="pbtn" id="pFav" aria-label="Favorite this program">♡</button>
+      <button class="pbtn" id="pMin" aria-label="Minimize player" aria-expanded="true">–</button>
+    </div>
     <div class="wave" id="pWave" aria-hidden="true"></div>
-    <button class="pbtn" id="pMute" aria-label="Mute">🔊</button>
-    <input type="range" id="pVol" min="0" max="100" value="70" aria-label="Volume">
-    <button class="pbtn" id="pFav" aria-label="Favorite this program">♡</button>
-    <button class="pbtn" id="pMin" aria-label="Minimize player" aria-expanded="true">–</button>
   </div>
 </div>
 
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
+<button id="snowToggle" aria-pressed="true">❄ Stop snow</button>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modalbox" id="modalbox"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <audio id="streamAudio" preload="none"></audio>
