@@ -185,6 +185,21 @@ function episodeCard(e){
  '<p><span class="demobadge">Programme concept — date TBA</span></p>'+
  '<div class="foot"><button class="btn small gold" data-go="book:'+e.book+'">View Book</button>'+
  '<button class="btn small light" data-save="'+e.id+'">'+(state.saves[e.id]?'Saved ✓':'Save')+'</button></div></article>';}
+function realPodcastHTML(eyebrow,extraBtn){
+ return '<article class="realpod" aria-label="Real podcast episode: The Reality of Fiction with Chimamanda Ngozi Adichie">'+
+ '<div class="realpod-head"><p class="eyebrow">'+eyebrow+'</p>'+
+ '<span class="realbadge"><i aria-hidden="true"></i>Real episode · Plays now</span></div>'+
+ '<h3>The Reality of Fiction with <em>Chimamanda Ngozi Adichie</em></h3>'+
+ '<p class="realpod-meta"><b>What Now? with Trevor Noah</b> · Host: Trevor Noah · Guest: Chimamanda Ngozi Adichie · 20 March 2025 · ~1h 39m</p>'+
+ '<p class="realpod-desc">No demo, no preview tone — a full, real conversation. Trevor Noah sits down with Chimamanda Ngozi Adichie to talk about <em>Dream Count</em>, the women at its heart, and the strange alchemy by which invented lives start to feel truer than real ones. Press play and listen.</p>'+
+ '<div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/yfNbrC3HJpU" '+
+ 'title="The Reality of Fiction with Chimamanda Ngozi Adichie | What Now? with Trevor Noah Podcast" '+
+ 'loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '+
+ 'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'+
+ '<div class="realpod-foot"><a class="btn gold" href="https://www.youtube.com/watch?v=yfNbrC3HJpU" target="_blank" rel="noopener">▶ Watch on YouTube ↗</a>'+
+ (extraBtn||'')+'</div>'+
+ '<p class="realpod-credit">Embedded from YouTube — a <em>What Now? with Trevor Noah</em> episode, shared here for our readers. It is not a DAMGREATBRAND production, and Adichie has not been interviewed by Book Radio.</p>'+
+ '</article>';}
 function podcastCard(s){
  var eps=EPISODES.filter(function(e){return e.show===s.id});
  return '<article class="podcard"><div class="podtile" style="background:linear-gradient(155deg,'+s.color+',#0a1830 88%)" role="img" aria-label="Podcast cover art for '+esc(s.name)+'">'+
@@ -669,11 +684,7 @@ function viewHome(){
  /* 2 intro */
  '<section class="band ivory"><div class="wrap">'+
   chead('Welcome in','Step inside <em>Book Radio</em>','Pull up a chair. The great public-domain classics are read aloud and argued over with love, living authors are interviewed about the books they are writing now, and readers everywhere meet in book clubs that cross time zones.')+
-  '<div class="mediacard"><img src="'+IMG[0]+'" alt="A reader in a sunlit literary studio">'+
-  '<div class="shade"></div><span class="corner livebadge"><i></i>Demo player</span>'+
-  '<span class="corner-r demobadge">Broadcast stream at launch</span>'+
-  '<button class="playcirc" data-toggle-play aria-label="Play or pause the demo stream">▶</button></div>'+
-  '<p class="mediacap">This week’s spotlight: <strong>Classics Spotlight — Pride and Prejudice</strong>. Elizabeth Bennet, Mr Darcy and the most famous first impressions in literature. Press play for the demo tone, or open Live Radio.</p>'+
+  realPodcastHTML('Real Podcast — Watch &amp; Listen','<button class="btn ghost" data-go="podcasts">All Podcasts</button>')+
   '<div class="btnrow" style="justify-content:center;margin-top:22px"><button class="btn gold" data-go="live">Open Live Radio</button>'+
   '<button class="btn outline-dark" data-go="shows">Browse Programmes</button></div>'+
  '</div></section>'+
@@ -1302,9 +1313,10 @@ function viewEpisodes(){
 }
 function viewPodcasts(){
  var genres=uniq(SHOWS.map(function(s){return s.genre}));
- app.innerHTML=pagehero('Podcasts','Book Radio Podcasts','Every flagship programme as a podcast series — classic readings, literary conversation, poetry and book clubs, planned episode by episode. Press play on the demo player; recording dates and platform distribution are on the way.')+
+ app.innerHTML=pagehero('Podcasts','Book Radio Podcasts','Start with a real, playable episode below — then explore every flagship programme as a podcast series: classic readings, literary conversation, poetry and book clubs, planned episode by episode.')+
  '<div class="wrap">'+
- '<div class="panel"><h2 style="margin-top:0">Subscribe — coming soon</h2>'+
+ realPodcastHTML('Featured Real Episode','<button class="btn ghost" data-go="book-interview">Book a Podcast Interview</button>')+
+ '<div class="panel" style="margin-top:28px"><h2 style="margin-top:0">Subscribe — coming soon</h2>'+
  '<div class="platformrow">'+['Spotify','Apple Podcasts','YouTube','RSS Feed'].map(function(p){
    return '<span class="platformchip"><b>'+p+'</b><span class="status warn">Coming soon</span></span>'}).join('')+'</div>'+
  '<p style="color:var(--mut);line-height:1.65;margin:16px 0 0">Podcast distribution is in preparation — our show pages on Spotify and Apple Podcasts are not live yet, so there are no platform links to fake. When distribution opens, every series below will publish there, and this page will link straight to it.</p></div>'+

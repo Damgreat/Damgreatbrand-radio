@@ -1010,6 +1010,23 @@ button.ph-row:hover h3,button.ph-row:hover h4{color:var(--gold2)}
 .ep-row h3{margin:0;font-size:20px;line-height:1.3}
 .ep-row p{margin:3px 0 0;color:var(--mut);font-size:15.5px;line-height:1.5}
 .ep-row .acts{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+/* real podcast (YouTube embed) */
+.realpod{max-width:920px;margin:0 auto;background:#101f36;border:1px solid #2a405f;border-radius:20px;padding:clamp(22px,4vw,40px);color:#eef2f8;text-align:left;box-shadow:0 30px 60px rgba(11,22,38,.25);min-width:0}
+.realpod-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.realpod-head .eyebrow{margin:0;color:var(--gold2)}
+.realbadge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:6px 14px;font-family:Oswald,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.realbadge i{width:8px;height:8px;border-radius:50%;background:#e5484d;flex:none}
+.realpod h3{color:#fff;font-size:clamp(28px,4vw,42px);line-height:1.15;margin:16px 0 10px}
+.realpod h3 em{color:var(--gold2)}
+.realpod-meta{color:#c3cede;font-size:17.5px;line-height:1.6;margin:0 0 12px}
+.realpod-meta b{color:#fff}
+.realpod-desc{color:#c3cede;font-size:18.5px;line-height:1.7;margin:0 0 24px;max-width:760px}
+.ytwrap{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.realpod-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.realpod-foot a.btn{text-decoration:none;display:inline-block}
+.realpod-credit{color:#8fa2ba;font-size:15.5px;line-height:1.6;margin:18px 0 0}
+@media(max-width:600px){.realpod{border-radius:16px}.realpod-foot .btn{flex:1 1 auto;text-align:center}}
 /* ===== Menu interaction: hover, animation, active states ===== */
 .navlink{position:relative;transition:color .2s ease}
 .navlink span{display:inline-block;transition:transform .25s ease}
