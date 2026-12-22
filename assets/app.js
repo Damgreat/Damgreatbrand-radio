@@ -107,7 +107,7 @@ var CLUBS=[
  {id:'c3',name:'Gothic Nights',book:'b10',desc:'Frankenstein, Dracula and the dark side of the classics shelf — one chilling read a month.',privacy:'Public'},
  {id:'c4',name:'The March Family Readers',book:'b14',desc:'Little Women and Little Men with readers of every generation. New members welcome.',privacy:'Public'}];
 var NEWS=[
- {id:'n1',kicker:'Classics Feature',book:'b8',title:'Why Pride and Prejudice Still Rules the Reading List',desc:'Two centuries on, Elizabeth Bennet’s wit still wins every poll. We look at what makes Austen’s comedy endlessly re-readable.',body:'Jane Austen published Pride and Prejudice in 1813, and readers have never let it go. The secret is not just the romance: it is the precision of the irony, the economy of every scene, and a heroine who thinks faster than everyone around her. In our Classics Spotlight sessions we read the opening chapters aloud and unpack how Austen builds a whole society out of drawing-room conversation. The full text is free to read on Project Gutenberg (eBook #1342).'},
+ {id:'n1',kicker:'Classics Feature',book:'b8',title:'Why Pride and Prejudice Still Rules the Reading List',desc:'Two centuries on, Elizabeth Bennet’s wit still wins every poll. We look at what makes Austen’s comedy endlessly re-readable.',body:'Jane Austen published Pride and Prejudice in 1813, and readers have never let it go. The secret is not just the romance: it is the precision of the irony, the economy of every scene, and a heroine who thinks faster than everyone around her. In our classics reading sessions we read the opening chapters aloud and unpack how Austen builds a whole society out of drawing-room conversation. The full text is free to read on Project Gutenberg (eBook #1342).'},
  {id:'n2',kicker:'Voices of Freedom',book:'b1',title:'Frederick Douglass: The Book That Fought Slavery',desc:'His 1845 Narrative was a bestseller and a weapon. Why Douglass’s own story still matters on air and on the page.',body:'When Frederick Douglass published his Narrative in 1845, it sold thousands of copies and forced readers to face slavery through the eyes of a man who had escaped it. Douglass wrote that learning to read was his pathway from slavery to freedom — a theme our reading sessions return to again and again. Read the Narrative free on Project Gutenberg (eBook #23), and its fuller sequel My Bondage and My Freedom (#202).'},
  {id:'n3',kicker:'Classics Feature',book:'b10',title:'Frankenstein at 200: The Teenager Who Invented Sci-Fi',desc:'Mary Shelley was eighteen when she began Frankenstein. Two centuries later, her questions are ours.',body:'Mary Shelley began Frankenstein as a teenager during a ghost-story contest, and produced a founding work of science fiction. The novel is less about a monster than about a creator who abandons what he made — a story of ambition, loneliness and responsibility that speaks directly to our age of artificial intelligence. Read it free on Project Gutenberg (eBook #84).'},
  {id:'n4',kicker:'Poetry',book:'b5',title:'Paul Laurence Dunbar: America’s First Black Literary Star',desc:'The poet who wrote in two voices — and the complete poems our Poetry Hour is built around.',body:'Paul Laurence Dunbar, the son of formerly enslaved parents, became the first African American writer to achieve national prominence in the United States. He wrote celebrated dialect poems and equally fine standard-English lyrics, and worried that readers only wanted one of his voices. Our Poetry Hour readings draw on The Complete Poems of Paul Laurence Dunbar, free on Project Gutenberg (eBook #18338).'},
@@ -121,7 +121,7 @@ var PLANS=[
 var NOW={show:'s1',host:'h1',guest:'a6',book:'b8'};
 
 /* ================= STATE (in-page demo state) ================= */
-var state={route:'home',user:null,follows:{},saves:{},reminders:{},joined:{},fav:false,playing:false,
+var state={route:'home',playerMode:'featured',featuredPlaying:false,user:null,follows:{},saves:{},reminders:{},joined:{},fav:false,playing:false,
  streamUrl:'',plan:'free',submissions:[
   {id:'sub1',author:'Demo Author',email:'author@example.com',title:'The Salt Road Home',genre:'Historical',status:'Under Review',when:'2 days ago'},
   {id:'sub2',author:'Demo Poet',email:'poet@example.com',title:'Field Notes for Rain',genre:'Poetry',status:'Submitted',when:'5 hours ago'}],
@@ -137,7 +137,6 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function initials(n){return n.split(' ').map(function(w){return w[0]}).slice(0,2).join('')}
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},3200)}
 function waveHTML(n){var s='';for(var i=0;i<(n||28);i++){s+='<i style="animation-delay:'+(i*0.07)+'s"></i>'}return s}
-function demoTag(){return ' <span class="demobadge">Demo stream</span>'}
 function fmtCountdown(ms){
  if(ms<=0)return 'Live now';
  var h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);
@@ -185,14 +184,14 @@ function episodeCard(e){
  '<p><span class="demobadge">Programme concept — date TBA</span></p>'+
  '<div class="foot"><button class="btn small gold" data-go="book:'+e.book+'">View Book</button>'+
  '<button class="btn small light" data-save="'+e.id+'">'+(state.saves[e.id]?'Saved ✓':'Save')+'</button></div></article>';}
-function realPodcastHTML(eyebrow,extraBtn){
- return '<article class="realpod" aria-label="Real podcast episode: The Reality of Fiction with Chimamanda Ngozi Adichie">'+
+function realPodcastHTML(eyebrow,extraBtn,compact){
+ return '<article class="realpod'+(compact?' compact':'')+'" aria-label="Real podcast episode: The Reality of Fiction with Chimamanda Ngozi Adichie">'+
  '<div class="realpod-head"><p class="eyebrow">'+eyebrow+'</p>'+
  '<span class="realbadge"><i aria-hidden="true"></i>Real episode · Plays now</span></div>'+
  '<h3>The Reality of Fiction with <em>Chimamanda Ngozi Adichie</em></h3>'+
  '<p class="realpod-meta"><b>What Now? with Trevor Noah</b> · Host: Trevor Noah · Guest: Chimamanda Ngozi Adichie · 20 March 2025 · ~1h 39m</p>'+
- '<p class="realpod-desc">No demo, no preview tone — a full, real conversation. Trevor Noah sits down with Chimamanda Ngozi Adichie to talk about <em>Dream Count</em>, the women at its heart, and the strange alchemy by which invented lives start to feel truer than real ones. Press play and listen.</p>'+
- '<div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/yfNbrC3HJpU" '+
+ '<p class="realpod-desc">A full, real conversation. Trevor Noah sits down with Chimamanda Ngozi Adichie to talk about <em>Dream Count</em>, the women at its heart, and the strange alchemy by which invented lives start to feel truer than real ones. Press play and listen.</p>'+
+ '<div class="ytwrap"><iframe class="yt-embed" src="https://www.youtube-nocookie.com/embed/yfNbrC3HJpU?rel=0" '+
  'title="The Reality of Fiction with Chimamanda Ngozi Adichie | What Now? with Trevor Noah Podcast" '+
  'loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '+
  'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'+
@@ -200,7 +199,7 @@ function realPodcastHTML(eyebrow,extraBtn){
  (extraBtn||'')+'</div>'+
  '<p class="realpod-credit">Embedded from YouTube — a <em>What Now? with Trevor Noah</em> episode, shared here for our readers. It is not a DAMGREATBRAND production, and Adichie has not been interviewed by Book Radio.</p>'+
  '</article>';}
-function podcastCard(s){
+function podcastCard(s,hideDemo){
  var eps=EPISODES.filter(function(e){return e.show===s.id});
  return '<article class="podcard"><div class="podtile" style="background:linear-gradient(155deg,'+s.color+',#0a1830 88%)" role="img" aria-label="Podcast cover art for '+esc(s.name)+'">'+
  '<div class="pt-top"><span class="pt-brand">Book Radio · Podcast</span><span class="pt-mic" aria-hidden="true">♫</span></div>'+
@@ -209,7 +208,7 @@ function podcastCard(s){
  '<p class="kicker">'+esc(s.slot)+' · Host to be announced</p><p>'+esc(s.desc)+'</p>'+
  '<p><span class="demobadge">'+eps.length+' episode '+(eps.length===1?'concept':'concepts')+' · dates TBA</span></p>'+
  '<div class="foot"><button class="btn small gold" data-go="show:'+s.id+'">View Series</button>'+
- (eps.length?'<button class="btn small light" data-play-ep="'+eps[0].id+'">▶ Demo Episode</button>'
+ ((eps.length&&!hideDemo)?'<button class="btn small light" data-play-ep="'+eps[0].id+'" aria-label="Demo preview of '+esc(eps[0].title)+'">▶ Demo Preview</button>'
             :'<button class="btn small light" data-follow-show="'+s.id+'">'+(state.follows[s.id]?'Following ✓':'Follow Series')+'</button>')+
  '</div></article>';}
 function eventCard(ev){
@@ -258,25 +257,14 @@ function phMockCard(book,label,note,steps){
   (steps?'<div class="ph-steps">'+steps.map(function(s,i){return '<span><b>'+(i+1)+'</b>'+s+'</span>'}).join('')+'</div>':''),
   note);}
 function phBroadcast(){
- var s=byId(SHOWS,NOW.show),b=byId(BOOKS,NOW.book);
- return '<div class="ph-card'+(state.playing?' playing':'')+'"><div class="ph-cardhead"><p class="ph-label">Now playing</p>'+
- '<span><span class="livebadge"><i></i>On Air</span>'+demoTag()+'</span></div>'+
- '<div class="ph-onair"><img class="cover" src="'+b.cover+'" alt="Cover of '+esc(b.title)+' by '+esc(authorName(b.author))+'">'+
- '<div><h3>'+esc(s.name)+'</h3><p>Featured author '+esc(authorName(NOW.guest))+' · “'+esc(b.title)+'”<br>Host to be announced · '+esc(s.slot)+'</p></div></div>'+
- '<div class="wave ph-wave" aria-hidden="true">'+waveHTML(34)+'</div>'+
- '<div class="ph-playrow"><button class="bigplay" data-toggle-play aria-label="Play or pause the demo stream">'+(state.playing?'❚❚':'▶')+'</button>'+
- '<p><strong>Demo stream.</strong> Press play to hear the preview player — the broadcast stream connects at launch.</p></div></div>';}
+ return realPodcastHTML('Featured episode — plays now','',true);}
+
 function phPodcastVisual(){
- var eps=EPISODES.slice(0,2);
- return phCard('Podcast studio','<span class="demobadge">Demo player · concepts</span>',
-  '<div class="ph-frame"><img src="'+IMG[1]+'" alt="Authors talking in a studio café setting — our podcast conversation setting">'+
-  '<div class="shade"></div><button class="playcirc" data-toggle-play aria-label="Play or pause the demo podcast player">'+(state.playing?'❚❚':'▶')+'</button></div>'+
-  '<div class="wave ph-wave" aria-hidden="true">'+waveHTML(34)+'</div>'+
-  eps.map(function(e){var b=byId(BOOKS,e.book);
-   return '<div class="ph-row"><img class="thumb" src="'+b.cover+'" alt="Cover of '+esc(b.title)+'">'+
-   '<div class="grow"><h4>'+esc(e.title)+'</h4><p>'+esc(showName(e.show))+' · planned '+e.mins+' min · date TBA</p></div>'+
-   '<button class="btn small gold" data-play-ep="'+e.id+'" aria-label="Play demo of '+esc(e.title)+'">▶ Demo</button></div>'}).join(''),
-  'Episode concepts from our programmes — hosts and recording dates to be announced. Distribution to podcast platforms is in preparation.');}
+ return phCard('Podcast series','<span class="demobadge">'+SHOWS.length+' series · hosts TBA</span>',
+  SHOWS.slice(0,3).map(function(sh){
+   return '<button class="ph-row" data-go="show:'+sh.id+'"><div class="grow"><h4>'+esc(sh.name)+'</h4><p>'+esc(sh.genre)+' · '+esc(sh.slot)+'</p></div><div class="right">→</div></button>'}).join(''),
+  'Start with the real featured episode below. Our own series are planned episode by episode; distribution to podcast platforms is in preparation.');}
+
 function phWeek(){
  var days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
  var today=(new Date().getDay()+6)%7;
@@ -295,12 +283,12 @@ function phAgenda(){
    '<button class="btn small gold" data-remind="'+ev.id+'">'+(state.reminders[ev.id]?'Registered ✓':'Register')+'</button></div>'}).join(''),
   'Register your interest and we will write first when dates are confirmed — no invented calendar, ever.');}
 function phPlaylist(){
- return phCard('Episode concepts','<span class="demobadge">Dates TBA · demo player</span>',
+ return phCard('Episode concepts','<span class="demobadge">Dates TBA · programme concepts</span>',
   EPISODES.slice(0,4).map(function(e){var b=byId(BOOKS,e.book);
    return '<div class="ph-row"><img class="thumb" src="'+b.cover+'" alt="Cover of '+esc(b.title)+'">'+
    '<div class="grow"><h4>'+esc(e.title)+'</h4><p>'+esc(showName(e.show))+' · '+esc(e.cat)+'</p></div>'+
    '<div class="right">'+e.mins+'<small>planned min</small></div>'+
-   '<button class="btn small gold" data-play-ep="'+e.id+'" aria-label="Play demo of '+esc(e.title)+'">▶</button></div>'}).join(''),
+   '<button class="btn small gold" data-play-ep="'+e.id+'" aria-label="Play preview tone for episode concept '+esc(e.title)+'">▶</button></div>'}).join(''),
   EPISODES.length+' planned readings and discussions of the classics. Historical authors are featured through their work.');}
 function phShowRows(){
  return phCard('Flagship programmes','<span class="demobadge">Hosts to be announced</span>',
@@ -335,7 +323,7 @@ function phCheckCard(label,badge,items,note){
 function phVisual(v){
  switch(v){
   case 'broadcast':return phBroadcast();
-  case 'video':return phPhoto(''+IMG[0]+'','A reader in a warm library setting — our live video conversation set','Watch live','Classics Spotlight: Pride and Prejudice','Host to be announced · Jane Austen · demo player — the video provider connects at launch.','<span class="livebadge"><i></i>Live</span>'+demoTag());
+  case 'video':return realPodcastHTML('Watch — featured episode','',true);
   case 'podcasts':return phPodcastVisual();
   case 'episodes':return phPlaylist();
   case 'shows':return phShowRows();
@@ -430,13 +418,13 @@ function phVisual(v){
 function heroSpec(kicker,title){
  var k=kicker.toLowerCase(),t=title.replace(/<[^>]*>/g,'').toLowerCase();
  var S=function(v,ctas,meta){return {v:v,ctas:ctas,meta:meta||[]}};
- if(t==='listen live')return S('broadcast',[['▶ Play Demo Stream','play','gold'],['Weekly Schedule','schedule','ghost'],['Watch Live','live-video','ghost']],
-  ['<b>On air</b> Classics Spotlight','<b>Demo stream</b> until launch','Host to be announced']);
- if(t==='watch live')return S('video',[['▶ Play Audio','play','gold'],['Listen Live','live','ghost'],['Events','events','ghost']],
-  ['<b>Live video</b> with audience chat','<b>Demo player</b> — provider pending']);
+ if(t==='listen live')return S('broadcast',[['▶ Watch on YouTube ↗','https://www.youtube.com/watch?v=yfNbrC3HJpU','gold'],['Weekly Schedule','schedule','ghost'],['Podcasts','podcasts','ghost']],
+  ['<b>Featured episode</b> · What Now? with Trevor Noah','Guest: <b>Chimamanda Ngozi Adichie</b>','20 March 2025 · ~1h 39m']);
+ if(t==='watch live')return S('video',[['▶ Watch on YouTube ↗','https://www.youtube.com/watch?v=yfNbrC3HJpU','gold'],['Listen Live','live','ghost'],['Podcasts','podcasts','ghost']],
+  ['<b>Real episode</b> · plays now','Host: <b>Trevor Noah</b>','Guest: <b>Chimamanda Ngozi Adichie</b>']);
  if(k.indexOf('podcast')>=0||t.indexOf('podcast')>=0)return S('podcasts',
-  [['▶ Play Demo Episode','play','gold'],['Book a Podcast Interview','book-interview','ghost'],['Get Featured','get-featured','ghost']],
-  ['<b>'+SHOWS.length+'</b> podcast series','<b>'+EPISODES.length+'</b> episode concepts','Platforms coming soon']);
+  [['▶ Watch Featured Episode ↗','https://www.youtube.com/watch?v=yfNbrC3HJpU','gold'],['Book a Podcast Interview','book-interview','ghost'],['Get Featured','get-featured','ghost']],
+  ['<b>Real featured episode</b> · plays now','<b>'+SHOWS.length+'</b> series in development','Platforms coming soon']);
  if(t==='meet our hosts')return S('hosts',[['Browse Programmes','shows','gold'],['Interested in Hosting?','contact:partnerships','ghost']],
   ['<b>'+SHOWS.length+'</b> programmes','Hosts announced per programme']);
  if(k==='shows')return S('shows',[['▶ Listen Live','live','gold'],['Podcasts','podcasts','ghost'],['Weekly Schedule','schedule','ghost']],
@@ -772,15 +760,14 @@ function viewHome(){
   '<div class="btnrow"><button class="btn gold" data-go="author:a1">Meet the Author</button>'+
   '<button class="btn outline-dark" data-go="book:b1">Read the Narrative</button></div></div>'+
   '<div><div class="mediacard" style="max-width:none"><img src="'+IMG[1]+'" alt="Authors talking in a studio café setting">'+
-  '<div class="shade"></div><span class="corner demobadge">Spotlight session · date TBA</span>'+
-  '<button class="playcirc" data-toggle-play aria-label="Play or pause the demo stream">▶</button></div>'+
-  '<p class="mediacap">Spotlight session concept — readings and discussion, date to be announced.</p></div>'+
+  '<div class="shade"></div><span class="corner demobadge">Author spotlight · readings &amp; discussion</span></div>'+
+  '<p class="mediacap">Readings from the Narrative and listener discussion — session date to be announced. <button class="linkbtn" data-go="book:b1" style="color:#8a6a25">Read the Narrative →</button></p></div>'+
  '</div></div></section>'+
  /* 9 spotify (white) */
  '<section class="band white"><div class="wrap" style="text-align:center">'+
   '<div class="spoticon" aria-hidden="true">♫</div>'+
   chead('Podcast distribution','Book Radio on <em>Spotify</em>','Our Spotify show page is in preparation. When distribution opens, every programme will publish there as a podcast — follow along from launch day.')+
-  '<div class="embedcard"><p class="eyebrow" style="margin:0">Classics Spotlight · Episode concepts</p>'+
+  '<div class="embedcard"><p class="eyebrow" style="margin:0">Book Radio Podcasts · Episode concepts</p>'+
   '<h3 style="color:#fff;font-size:26px;margin:8px 0 2px">Readings from the classics shelf</h3>'+
   '<p style="color:#c3cede;margin:0">Pride and Prejudice, Douglass, Frankenstein and more — planned as podcast episodes.</p>'+
   '<div class="wave" aria-hidden="true">'+waveHTML(36)+'</div>'+
@@ -790,12 +777,12 @@ function viewHome(){
  '</div></section>'+
  /* 9b podcasts */
  '<section class="band ivory"><div class="wrap">'+
-  chead('Podcasts','Book Radio <em>Podcasts</em>','Every flagship programme as a podcast series — readings, conversation, poetry and book clubs, planned episode by episode. Press play on the demo player today; Spotify and Apple distribution is coming soon.')+
-  '<div class="grid4">'+SHOWS.slice(0,4).map(podcastCard).join('')+'</div>'+
+  chead('Podcasts','Book Radio <em>Podcasts</em>','Start with the real featured episode above — then explore every flagship programme as a podcast series: readings, conversation, poetry and book clubs, planned episode by episode. Spotify and Apple distribution is coming soon.')+
+  '<div class="grid4">'+SHOWS.slice(0,4).map(function(sh){return podcastCard(sh,true)}).join('')+'</div>'+
   '<div class="btnrow" style="justify-content:center;margin-top:34px">'+
   '<button class="btn gold" data-go="podcasts">All Podcast Series &amp; Episodes</button>'+
   '<button class="btn outline-dark" data-go="book-interview">Book a Podcast Interview</button></div>'+
-  '<p style="text-align:center;color:var(--mut);margin-top:18px">Episode concepts with dates to be announced · hosts TBA · demo player clearly labelled.</p>'+
+  '<p style="text-align:center;color:var(--mut);margin-top:18px">Our own episode concepts have dates to be announced · hosts TBA. The featured episode above is real and plays now.</p>'+
  '</div></section>'+
  /* 10 map (dark) */
  '<section class="band navy"><div class="wrap">'+
@@ -825,8 +812,8 @@ function viewHome(){
  '</div></section>'+
  '<section class="band navy"><div class="wrap">'+
   spreadHTML('b8','Book of the Week · 28 December 2026 – 3 January 2027','Book of the Week','Pride and Prejudice','Elizabeth, Darcy and the art of first impressions',
-   'Ring in the new year with the wittiest novel in English. Austen’s comedy of love, class and misjudgement is our Classics Spotlight focus — read along chapter by chapter as Elizabeth Bennet spars with the proud Mr Darcy.',
-   ['Our flagship Classics Spotlight reading','Discussed in The Austen Circle club','Free in full on Project Gutenberg'],false)+
+   'Ring in the new year with the wittiest novel in English. Austen’s comedy of love, class and misjudgement is our classics focus — read along chapter by chapter as Elizabeth Bennet spars with the proud Mr Darcy.',
+   ['Our flagship classics reading','Discussed in The Austen Circle club','Free in full on Project Gutenberg'],false)+
  '</div></section>'+
  '<section class="band ivory"><div class="wrap">'+
   spreadHTML('b10','Book of the Month · January 2027','Book of the Month','Frankenstein','The teenager who invented science fiction',
@@ -1087,56 +1074,59 @@ function planCard(p){
  '<div class="foot"><button class="btn small '+(state.plan===p.id?'light':'gold')+'" data-plan="'+p.id+'">'+(state.plan===p.id?'Current plan ✓':'Choose '+p.name)+'</button></div></article>';}
 
 /* ================= LIVE RADIO / VIDEO ================= */
-function nowPlayingPanel(){
- var s=byId(SHOWS,NOW.show);
- return '<div class="nowcard" style="background:var(--navy)"><img src="'+IMG[1]+'" alt="Authors talking in a studio café setting">'+
- '<span class="livebadge"><i></i>On Air Now</span>'+demoTag()+'<h2>'+esc(s.name)+'</h2>'+
- '<dl class="kv" style="color:#d6dde8"><dt style="color:#8fa2ba">Host</dt><dd>Host to be announced</dd>'+
- '<dt style="color:#8fa2ba">Featured author</dt><dd>'+esc(authorName(NOW.guest))+'</dd>'+
- '<dt style="color:#8fa2ba">Book</dt><dd>“'+esc(bookTitle(NOW.book))+'”</dd>'+
- '<dt style="color:#8fa2ba">Genre</dt><dd>'+esc(s.genre)+'</dd>'+
- '<dt style="color:#8fa2ba">Schedule</dt><dd>'+esc(s.slot)+'</dd>'+
- '<dt style="color:#8fa2ba">Status</dt><dd>Demo player — broadcast stream connects at launch</dd></dl>'+
- '<div class="wave" aria-hidden="true">'+waveHTML(30)+'</div>'+
- '<div class="nowrow"><button class="bigplay" data-toggle-play aria-label="Play or pause live radio">'+(state.playing?'❚❚':'▶')+'</button>'+
- '<p style="margin:0">'+(state.streamUrl?'Connected to your configured stream.':'<strong>Demo mode:</strong> no broadcast stream is connected yet. Add an HLS/Icecast URL in Admin → Integrations to go truly live.')+'</p></div></div>';}
+function featuredEpisodePanel(){
+ return '<div class="nowcard" style="background:var(--navy)"><span class="realbadge"><i aria-hidden="true"></i>Real episode · Plays now</span>'+
+ '<h2>The Reality of Fiction</h2>'+
+ '<p>Trevor Noah sits down with Chimamanda Ngozi Adichie to talk about <em>Dream Count</em> — the women at its heart, and how invented lives start to feel truer than real ones.</p>'+
+ '<dl class="kv" style="color:#d6dde8"><dt style="color:#8fa2ba">Show</dt><dd>What Now? with Trevor Noah</dd>'+
+ '<dt style="color:#8fa2ba">Host</dt><dd>Trevor Noah</dd>'+
+ '<dt style="color:#8fa2ba">Guest</dt><dd>Chimamanda Ngozi Adichie</dd>'+
+ '<dt style="color:#8fa2ba">Published</dt><dd>20 March 2025 · ~1h 39m</dd>'+
+ '<dt style="color:#8fa2ba">Book</dt><dd>“Dream Count” (Knopf, 2025)</dd></dl>'+
+ '<div class="btnrow"><button class="btn gold" data-play-featured>▶ Play Featured Episode</button>'+
+ '<a class="btn ghost" href="https://www.youtube.com/watch?v=yfNbrC3HJpU" target="_blank" rel="noopener">Watch on YouTube ↗</a>'+
+ '<button class="btn ghost" data-go="book:b16">View Dream Count</button></div>'+
+ '<p class="meta" style="margin-top:16px">Embedded from YouTube — a <em>What Now? with Trevor Noah</em> episode, shared here for our readers. It is not a DAMGREATBRAND production, and Adichie has not been interviewed by Book Radio.</p></div>';}
 function viewLive(){
- app.innerHTML=pagehero('Live Radio','Listen Live','The Book Radio stream — author interviews, readings and literary conversation, around the clock.')+
- '<div class="wrap"><div class="tabs"><button class="active">Live Radio</button><button data-go="live-video">Live Video</button><button data-go="schedule">Schedule</button></div>'+
- '<div class="grid2" style="align-items:start"><div>'+nowPlayingPanel()+'</div><div>'+
+ app.innerHTML=pagehero('Live Radio','Listen Live','Start with a real, playable featured episode — Trevor Noah in conversation with Chimamanda Ngozi Adichie — then explore the weekly Book Radio programmes.')+
+ '<div class="wrap"><div class="tabs"><button class="active">Listen</button><button data-go="live-video">Watch</button><button data-go="schedule">Schedule</button><button data-go="podcasts">Podcasts</button></div>'+
+ realPodcastHTML('Featured episode — press play','<button class="btn ghost" data-go="podcasts">All Podcasts</button>')+
+ '<div class="grid2" style="align-items:start;margin-top:28px"><div>'+featuredEpisodePanel()+'</div><div>'+
  '<div class="panel"><h2>Coming Up — Dates to Be Announced</h2>'+EVENTS.slice(0,3).map(function(ev){
    return '<div class="schedrow"><div><strong>'+esc(ev.title)+'</strong><br><small style="color:var(--mut)">'+esc(ev.type)+' · date to be announced</small></div>'+
    '<button class="btn small light" data-remind="'+ev.id+'">'+(state.reminders[ev.id]?'Interest registered ✓':'Register Interest')+'</button></div>'}).join('')+'</div>'+
- '<div class="panel"><h2>Stream Status</h2><p><span class="status '+(state.streamUrl?'ok':'warn')+'">'+(state.streamUrl?'Stream URL configured':'Demo mode — no stream connected')+'</span></p>'+
- '<p style="color:var(--mut);line-height:1.6">Production setup: broadcast source → streaming server (HLS / Icecast, RTMP/SRT ingest) → transcoding → CDN → this player, with an automatic backup-stream failover and health monitoring. Exact credentials needed are listed in Admin → Integrations.</p>'+
- '<button class="btn small" data-go="admin">Open Admin Integrations</button></div>'+
+ '<div class="panel"><h2>This Week on Book Radio</h2>'+
+ '<p style="color:var(--mut);line-height:1.65">Our proposed weekly schedule runs three programmes a day — classic readings, literary conversation, poetry and book clubs — shown in your timezone. Confirmed broadcast dates and hosts will be announced.</p>'+
+ '<div class="btnrow"><button class="btn small gold" data-go="schedule">Weekly Schedule</button>'+
+ '<button class="btn small light" data-go="shows">Browse Programmes</button>'+
+ '<button class="btn small light" data-go="podcasts">Podcasts</button></div></div>'+
  '</div></div></div>';
 }
+
 function viewLiveVideo(){
- app.innerHTML=pagehero('Live Video','Watch Live','Author interviews, book launches, panels and readings — streamed live with audience chat.')+
- '<div class="wrap"><div class="tabs"><button data-go="live">Live Radio</button><button class="active">Live Video</button><button data-go="events">Events</button></div>'+
+ app.innerHTML=pagehero('Live Video','Watch Live','Watch a real featured author conversation now — Trevor Noah with Chimamanda Ngozi Adichie — with audience chat alongside.')+
+ '<div class="wrap"><div class="tabs"><button data-go="live">Listen</button><button class="active">Watch</button><button data-go="podcasts">Podcasts</button><button data-go="events">Events</button></div>'+
  '<div class="grid2" style="align-items:start"><div>'+
- '<div class="videoarea"><img src="'+IMG[0]+'" alt="Live author interview set">'+
- '<div class="videocap"><span class="livebadge"><i></i>Live</span>'+demoTag()+
- '<h2>Classics Spotlight: Pride and Prejudice</h2><p>Host to be announced · Jane Austen · demo player</p>'+
- '<button class="btn gold" data-toggle-play>'+(state.playing?'❚❚ Pause Audio':'▶ Play Audio')+'</button></div></div>'+
- '<div class="notice" style="margin-top:18px"><strong>Video provider needed.</strong> This player area is integration-ready for an adaptive-bitrate provider (e.g. Mux, Cloudflare Stream, Amazon IVS) or self-managed HLS. Add the playback URL and keys in Admin → Integrations — no fake broadcast is shown.</div>'+
- '<div class="panel"><h2>About this broadcast</h2><p style="color:var(--mut);line-height:1.65">A reading and discussion of Jane Austen’s “Pride and Prejudice” — Elizabeth Bennet, Mr Darcy and the most famous first impressions in literature. Audience questions are taken from chat in the final segment.</p>'+
+ realPodcastHTML('Watch — featured episode','<button class="btn ghost" data-go="podcasts">All Podcasts</button>')+
+ '<div class="panel" style="margin-top:18px"><h2>About this episode</h2><p style="color:var(--mut);line-height:1.65">In <em>The Reality of Fiction</em>, Trevor Noah talks with Chimamanda Ngozi Adichie about <em>Dream Count</em> (Knopf, 2025) — Chiamaka, Zikora, Omelogor and Kadiatou, the loves they chose and let go, and why invented lives can feel truer than real ones. Published 20 March 2025 · ~1h 39m.</p>'+
+ '<div class="btnrow"><button class="btn small gold" data-go="book:b16">View Dream Count</button>'+
+ '<button class="btn small light" data-go="author:a11">About Adichie</button></div>'+
  '<div class="reactrow" id="reactions">'+Object.keys(state.reactions).map(function(r){return '<button data-react="'+r+'" aria-label="React '+r+'">'+r+' '+state.reactions[r]+'</button>'}).join('')+'</div></div>'+
  '</div><div class="panel chat"><h2>Live Chat</h2>'+
  '<div class="chatlog" id="chatlog">'+(state.chat.length?state.chat.map(chatMsg).join(''):'<div class="empty"><p style="margin:0">No messages yet — say hello.</p></div>')+'</div>'+
  '<form class="chatform" id="chatform"><input type="text" id="chatinput" placeholder="Join the conversation…" aria-label="Chat message" maxlength="240" '+(state.chatMuted?'disabled':'')+'>'+
  '<button class="btn gold" type="submit">Send</button></form>'+
- '<p style="color:var(--mut);font-size:14px">Demo chat: messages post locally in this page. Production chat adds accounts, moderation (delete / mute / ban / slow mode), anti-spam and reporting — see Admin → Integrations.</p>'+
- '<button class="btn small light" id="muteToggle">'+(state.chatMuted?'Unmute chat (moderator demo)':'Mute chat (moderator demo)')+'</button>'+
+ '<p style="color:var(--mut);font-size:14px">Chat preview: messages post locally in this page. Production chat adds accounts, moderation (delete / mute / ban / slow mode), anti-spam and reporting.</p>'+
+ '<button class="btn small light" id="muteToggle">'+(state.chatMuted?'Unmute chat (moderator preview)':'Mute chat (moderator preview)')+'</button>'+
  '</div></div></div>';
  var form=document.getElementById('chatform');
  form.onsubmit=function(e){e.preventDefault();var inp=document.getElementById('chatinput');var v=inp.value.trim();if(!v)return;
   state.chat.push({name:state.user?state.user.name:'Guest reader',text:v,when:'now'});
   document.getElementById('chatlog').innerHTML=state.chat.map(chatMsg).join('');
   var log=document.getElementById('chatlog');log.scrollTop=log.scrollHeight;inp.value='';};
- document.getElementById('muteToggle').onclick=function(){state.chatMuted=!state.chatMuted;viewLiveVideo();toast(state.chatMuted?'Chat muted (moderator demo)':'Chat unmuted');};
+ document.getElementById('muteToggle').onclick=function(){state.chatMuted=!state.chatMuted;viewLiveVideo();toast(state.chatMuted?'Chat muted (moderator preview)':'Chat unmuted');};
 }
+
 function chatMsg(m){return '<div class="chatmsg"><b>'+esc(m.name)+'</b> <small>'+esc(m.when)+'</small><p>'+esc(m.text)+'</p></div>'}
 
 /* ================= SHOWS / SCHEDULE ================= */
@@ -1156,7 +1146,7 @@ function viewShow(id){
    '<div class="ph-onair"><div class="ph-bigmono" style="background:'+s.color+';width:92px;height:92px;font-size:32px;margin:0" aria-hidden="true">'+initials(s.name)+'</div>'+
    '<div><h3>'+esc(s.name)+'</h3><p>'+esc(s.genre)+' · '+esc(s.slot)+'<br>Also planned as a podcast series.</p></div></div>'+
    '<div class="wave ph-wave" aria-hidden="true">'+waveHTML(34)+'</div>'+
-   (eps.length?eps.slice(0,2).map(function(e){return '<div class="ph-row"><div class="grow"><h4>'+esc(e.title)+'</h4><p>Planned '+e.mins+' min · date TBA</p></div><button class="btn small gold" data-play-ep="'+e.id+'" aria-label="Play demo of '+esc(e.title)+'">▶ Demo</button></div>'}).join('')
+   (eps.length?eps.slice(0,2).map(function(e){return '<div class="ph-row"><div class="grow"><h4>'+esc(e.title)+'</h4><p>Planned '+e.mins+' min · date TBA</p></div><button class="btn small gold" data-play-ep="'+e.id+'" aria-label="Play preview tone for episode concept '+esc(e.title)+'">▶ Preview</button></div>'}).join('')
     :'<p class="ph-note">Episode concepts for this programme are in preparation.</p>'),
    'Schedule to be announced — follow the show and we will keep you posted.')})+
  '<div class="wrap"><div class="detail"><div><img class="ph" src="'+IMG[1]+'" alt="'+esc(s.name)+' studio artwork">'+
@@ -1326,7 +1316,7 @@ function viewPodcasts(){
  genres.map(function(g){return '<button data-genre="'+esc(g)+'">'+esc(g)+'</button>'}).join('')+'</div>'+
  '<div class="grid4" id="podGrid">'+SHOWS.map(podcastCard).join('')+'</div>'+
  '<h2 style="margin:40px 0 6px">Episodes</h2>'+
- '<p style="color:var(--mut);line-height:1.65;margin:0 0 20px">'+EPISODES.length+' planned episode concepts built around the classics shelf. Dates are to be announced — the play buttons run our clearly labelled demo player.</p>'+
+ '<p style="color:var(--mut);line-height:1.65;margin:0 0 20px">'+EPISODES.length+' planned episode concepts built around the classics shelf. Dates are to be announced — the Demo Preview buttons play a short preview tone for each concept, clearly labelled as such.</p>'+
  '<div class="tabs" id="podEpTabs"><button class="active" data-cat="">All episodes</button>'+
  EP_CATS.map(function(c){return '<button data-cat="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
  '<div class="panel" id="podEpList"></div>'+
@@ -1340,7 +1330,7 @@ function viewPodcasts(){
   '<div class="grow"><h3>'+esc(e.title)+'</h3>'+
   '<p>'+esc(showName(e.show))+' · '+esc(e.cat)+' · planned '+e.mins+' min · featuring the work of '+esc(authorName(e.guest))+'</p>'+
   '<p><span class="demobadge">Programme concept — date TBA</span></p></div>'+
-  '<div class="acts"><button class="btn small gold" data-play-ep="'+e.id+'" aria-label="Play demo of '+esc(e.title)+'">▶ Play Demo</button>'+
+  '<div class="acts"><button class="btn small gold" data-play-ep="'+e.id+'" aria-label="Demo preview of '+esc(e.title)+'">▶ Demo Preview</button>'+
   '<button class="btn small light" data-save="'+e.id+'">'+(state.saves[e.id]?'Saved ✓':'Save')+'</button></div></div>';}
  function renderEps(cat){
   var list=cat?EPISODES.filter(function(e){return e.cat===cat}):EPISODES;
@@ -1850,7 +1840,7 @@ function viewMediaKit(){
  app.innerHTML=pagehero('Network · Media Kit','Media Kit','Everything partners, press and advertisers need to know about DAMGREATBRAND Book Radio — honestly stated.')+
  '<div class="wrap"><div class="grid2" style="align-items:start"><div class="panel"><h2>Who we are</h2>'+
  '<p style="color:var(--mut);line-height:1.75">Book Radio is DAMGREATBRAND’s literary broadcasting network: live radio and video programmes, classic readings, author interviews, a magazine, book clubs and proposed founding reading hubs in Lagos, Osogbo, Accra, London, Edinburgh, Dublin, New York, Baltimore and Boston.</p>'+
- '<h3>Formats</h3><ul class="checklist"><li>Classics Spotlight — flagship readings</li><li>Author Spotlight &amp; Book Chat interviews</li><li>Book Club Live — global reading groups</li><li>Poetry Hour, Literary Conversations, Behind the Book</li><li>The Sunday Reading Letter newsletter</li></ul></div>'+
+ '<h3>Formats</h3><ul class="checklist"><li>Classics readings — our flagship programme</li><li>Author Spotlight &amp; Book Chat interviews</li><li>Book Club Live — global reading groups</li><li>Poetry Hour, Literary Conversations, Behind the Book</li><li>The Sunday Reading Letter newsletter</li></ul></div>'+
  '<div class="panel"><h2>Audience, honestly</h2>'+
  '<p style="color:var(--mut);line-height:1.75">We are a young, growing network and we report only what we can verify: '+BOOKS.length+' titles (15 classics + 10 contemporary picks), '+AUTHORS.length+' authors, '+SHOWS.length+' programmes, '+EPISODES.length+' planned reading concepts, '+CLUBS.length+' book clubs and '+HUBS.length+' proposed founding hubs. Verified audience figures will be published here as measurement connects — we do not inflate.</p>'+
  '<h3>How to book</h3><p style="color:var(--mut);line-height:1.75">Authors apply via Get Featured; publishers and partners write to the partnerships desk; press enquiries go to the press desk.</p>'+
@@ -1975,7 +1965,7 @@ var app=document.getElementById('app');
 var NAV_GROUPS=[
  ['Home',[['home','Homepage','Start here: live radio, classics and features'],['news','Featured Stories','Classics features from the magazine'],['press','Latest Updates','Announcements from the press room']]],
  ['Live Radio',[['live','Listen Live','The Book Radio stream, around the clock'],['schedule','Upcoming Sessions','Weekly programming in your timezone'],['episodes','Recent Episodes','Classic readings and discussions'],['hosts','Meet Our Hosts','The voices of Book Radio']]],
- ['Programming',[['shows','Literary Conversations','Our eight flagship programmes'],['episodes','Author Interviews & Episodes','Readings and discussions of great work'],['podcasts','Podcasts','Eight series · episode concepts & demo player'],['book-chat','Book Chat','One book, one live conversation'],['book-interview','Book a Broadcast','Request an interview or live session'],['events','Upcoming Events','Reading sessions and book-club nights']]],
+ ['Programming',[['shows','Literary Conversations','Our eight flagship programmes'],['episodes','Author Interviews & Episodes','Readings and discussions of great work'],['podcasts','Podcasts','Real featured episode · eight series in development'],['book-chat','Book Chat','One book, one live conversation'],['book-interview','Book a Broadcast','Request an interview or live session'],['events','Upcoming Events','Reading sessions and book-club nights']]],
  ['Library',[['books','Book Collection','15 classics + 10 contemporary picks'],['books','Featured Books','This month’s editorial picks'],['authors','Author Directory','20 authors, classics to contemporary'],['community','Reader Reviews & Clubs','Reviews, clubs and discussion']]],
  ['For Authors',[['for-authors','Submit Your Book','Send your book for editorial review'],['get-featured','Get Featured','Interviews, spotlights and the featured badge'],['book-interview','Book an Interview','Choose a format and a time that suits you'],['author-services','Author Services','Profiles, A+ content, trailers and consulting'],['news','Editorial & Magazine','Features and craft essays'],['trailers','Book Trailers','Your book, on screen']]],
  ['About',[['about','Our Story','How Book Radio began'],['about','Mission','What we are building and why'],['community','Team & Community','The people and hubs behind the programmes'],['about','Editorial Approach','Our standards, labelling and sources']]],
@@ -2022,7 +2012,7 @@ var ROUTES={home:viewHome,live:viewLive,'live-video':viewLiveVideo,shows:viewSho
  press:viewPress,hosts:viewHosts,search:function(){viewSearchResults(state.searchQuery)},
  privacy:function(){legalPage('privacy')},terms:function(){legalPage('terms')}};
 function go(route){
- state.route=route;
+ state.route=route;state.featuredPlaying=false;
  document.getElementById('mega').classList.remove('open');
  var burger=document.getElementById('burger');
  burger.setAttribute('aria-expanded','false');burger.textContent='☰';
@@ -2049,9 +2039,10 @@ function go(route){
  window.scrollTo({top:0,behavior:'instant'});
 }
 document.addEventListener('click',function(e){
- var t=e.target.closest('[data-go],[data-follow],[data-follow-show],[data-save],[data-remind],[data-join],[data-plan],[data-play-ep],[data-toggle-play],[data-react],[data-article],[data-sub-next],[data-sub-reject]');
+ var t=e.target.closest('[data-go],[data-follow],[data-follow-show],[data-save],[data-remind],[data-join],[data-plan],[data-play-ep],[data-toggle-play],[data-play-featured],[data-react],[data-article],[data-sub-next],[data-sub-reject]');
  if(!t)return;
  if(t.dataset.go){go(t.dataset.go);return}
+ if(t.hasAttribute('data-play-featured')){playFeatured();return}
  if(t.dataset.togglePlay!==undefined&&t.hasAttribute('data-toggle-play')){togglePlay();return}
  if(t.dataset.follow){var id=t.dataset.follow;state.follows[id]=!state.follows[id];toast(state.follows[id]?'Following '+authorName(id):'Unfollowed '+authorName(id));go(state.route);return}
  if(t.dataset.followShow){var sid=t.dataset.followShow;state.follows[sid]=!state.follows[sid];toast(state.follows[sid]?'Following '+showName(sid):'Unfollowed '+showName(sid));go(state.route);return}
@@ -2059,7 +2050,7 @@ document.addEventListener('click',function(e){
  if(t.dataset.remind){var rid=t.dataset.remind;state.reminders[rid]=!state.reminders[rid];toast(state.reminders[rid]?'Interest registered — we will announce the date':'Registration removed');go(state.route);return}
  if(t.dataset.join){var cid=t.dataset.join;state.joined[cid]=!state.joined[cid];toast(state.joined[cid]?'Welcome to the club':'Left the club');go(state.route);return}
  if(t.dataset.plan){state.plan=t.dataset.plan;toast(state.plan==='free'?'You are on the Free plan':'Demo plan updated to '+state.plan+' — checkout connects with Stripe/Paystack');go(state.route);return}
- if(t.dataset.playEp){var ep=byId(EPISODES,t.dataset.playEp);setNowPlaying(ep.title,showName(ep.show)+' · featuring '+authorName(ep.guest)+' · “'+bookTitle(ep.book)+'”');if(!state.playing)togglePlay();toast('Demo player: '+ep.title);return}
+ if(t.dataset.playEp){var ep=byId(EPISODES,t.dataset.playEp);setNowPlaying(ep.title,showName(ep.show)+' · featuring the work of '+authorName(ep.guest)+' · “'+bookTitle(ep.book)+'” · date TBA','concept');if(!state.playing)togglePlay();toast('Episode concept preview: '+ep.title+' — recording date TBA');return}
  if(t.dataset.react){state.reactions[t.dataset.react]++;go(state.route);return}
  if(t.dataset.article){var art=byId(NEWS,t.dataset.article);if(art){openModal('<p class="kicker">'+esc(art.kicker)+'</p><h2>'+esc(art.title)+'</h2><p style="line-height:1.7;color:#444">'+esc(art.body)+'</p><div class="btnrow"><button class="btn gold" data-go="book:'+art.book+'" onclick="closeModal()">View the Book</button><button class="btn light" data-go="news" onclick="closeModal()">Back to Features</button></div>')}return}
  if(t.dataset.subNext){advanceSubmission(t.dataset.subNext);return}
@@ -2112,7 +2103,7 @@ function searchIndex(){
  var idx=[];
  AUTHORS.forEach(function(a){idx.push({cat:'Author',label:a.name,sub:a.years+' · '+a.genres.join(' · ')+' · '+a.country,go:'author:'+a.id})});
  BOOKS.forEach(function(b){idx.push({cat:'Book',label:b.title,sub:'by '+authorName(b.author)+' · '+b.genre+(b.contemporary?' · Editorial pick · '+b.publisher+' '+b.pubDate:' · Gutenberg #'+b.gid),go:'book:'+b.id})});
- SHOWS.forEach(function(s){idx.push({cat:'Show',label:s.name,sub:s.genre+' · '+s.slot,go:'show:'+s.id});idx.push({cat:'Podcast',label:s.name+' — Podcast',sub:s.genre+' podcast series · episode concepts · demo player',go:'podcasts'})});
+ SHOWS.forEach(function(s){idx.push({cat:'Show',label:s.name,sub:s.genre+' · '+s.slot,go:'show:'+s.id});idx.push({cat:'Podcast',label:s.name+' — Podcast',sub:s.genre+' podcast series · episode concepts in development',go:'podcasts'})});
  EPISODES.forEach(function(e){idx.push({cat:'Episode',label:e.title,sub:showName(e.show)+' · '+e.cat,go:'episodes'})});
  EVENTS.forEach(function(ev){idx.push({cat:'Event',label:ev.title,sub:ev.type,go:'events'})});
  NEWS.forEach(function(n){idx.push({cat:'Article',label:n.title,sub:n.kicker+' · Magazine',go:'article:'+n.id})});
@@ -2132,12 +2123,30 @@ searchInput.addEventListener('input',function(){
 var audio=document.getElementById('streamAudio');
 var audioCtx=null,demoNodes=null;
 document.getElementById('pWave').innerHTML=waveHTML(18);
-function setNowPlaying(title,sub){
+var FEATURED_TITLE='The Reality of Fiction — Chimamanda Ngozi Adichie on What Now? with Trevor Noah';
+var FEATURED_SUB='Host: Trevor Noah · Guest: Chimamanda Ngozi Adichie · 20 March 2025 · ~1h 39m';
+function setNowPlaying(title,sub,mode){
+ state.playerMode=mode||'featured';
  document.getElementById('pTitle').textContent=title;
- document.getElementById('pSub').textContent=sub;}
+ document.getElementById('pSub').textContent=sub;
+ var pd=document.getElementById('pDemo');
+ if(pd)pd.textContent=state.playerMode==='concept'?'Episode concept · preview tone':'Featured episode · Real podcast';
+ syncPlayButtons();}
+function playFeatured(){
+ if(state.playerMode!=='featured')setNowPlaying(FEATURED_TITLE,FEATURED_SUB,'featured');
+ if(state.featuredPlaying){
+  document.querySelectorAll('iframe.yt-embed').forEach(function(f){f.src='https://www.youtube-nocookie.com/embed/yfNbrC3HJpU?rel=0'});
+  state.featuredPlaying=false;syncPlayButtons();toast('Featured episode paused');return;}
+ var frame=document.querySelector('iframe.yt-embed');
+ if(!frame){go('live');frame=document.querySelector('iframe.yt-embed');}
+ if(frame){
+  frame.scrollIntoView({behavior:'smooth',block:'center'});
+  frame.src='https://www.youtube-nocookie.com/embed/yfNbrC3HJpU?autoplay=1&rel=0';
+  state.featuredPlaying=true;
+  toast('Playing: The Reality of Fiction — What Now? with Trevor Noah');}
+ syncPlayButtons();}
 function setStreamSource(){
- var pd=document.getElementById('pDemo');if(pd)pd.style.display=state.streamUrl?'none':'';
- if(state.streamUrl){audio.src=state.streamUrl}else{audio.removeAttribute('src');audio.load()}
+  if(state.streamUrl){audio.src=state.streamUrl}else{audio.removeAttribute('src');audio.load()}
  if(state.playing){stopAudio();startAudio();}}
 function startDemoTone(){
  try{
@@ -2169,13 +2178,16 @@ function startAudio(){
 function stopAudio(){try{audio.pause()}catch(e){}stopDemoTone();}
 function togglePlay(){
  state.playing=!state.playing;
- if(state.playing){startAudio();toast(state.streamUrl?'Playing live stream':'Demo player playing — broadcast stream connects at launch')}
+ if(state.playing){startAudio();toast(state.streamUrl?'Playing live stream':'Episode concept preview tone — recording date TBA')}
  else stopAudio();
  syncPlayButtons();}
 function syncPlayButtons(){
- document.getElementById('pPlay').textContent=state.playing?'❚❚':'▶';
- document.getElementById('pPlay').setAttribute('aria-label',state.playing?'Pause live radio':'Play live radio');
- document.getElementById('player').classList.toggle('playing',state.playing);
+ var pPlaying=state.playing||state.featuredPlaying;
+ document.getElementById('pPlay').textContent=pPlaying?'❚❚':'▶';
+ document.getElementById('pPlay').setAttribute('aria-label',state.playerMode==='concept'
+  ?(state.playing?'Pause episode concept preview':'Play episode concept preview')
+  :(state.featuredPlaying?'Pause the featured episode':'Play the featured episode'));
+ document.getElementById('player').classList.toggle('playing',pPlaying);
  var nc=document.getElementById('nowcard');if(nc)nc.classList.toggle('playing',state.playing);
  document.querySelectorAll('[data-toggle-play]').forEach(function(b){
   if(b.classList.contains('bigplay')||b.classList.contains('playcirc'))b.textContent=state.playing?'❚❚':'▶';});
@@ -2183,7 +2195,7 @@ function syncPlayButtons(){
   b.textContent=state.playing?b.textContent.replace('▶','❚❚').replace('Play','Pause')
                              :b.textContent.replace('❚❚','▶').replace('Pause','Play');});
  document.querySelectorAll('.ph-card').forEach(function(c){c.classList.toggle('playing',state.playing)});}
-document.getElementById('pPlay').onclick=togglePlay;
+document.getElementById('pPlay').onclick=function(){if(state.playerMode==='concept')togglePlay();else playFeatured();};
 document.getElementById('pVol').addEventListener('input',function(){
  audio.volume=this.value/100;
  if(demoNodes)demoNodes.gain.gain.value=0.05*(this.value/100);});
@@ -2238,5 +2250,5 @@ setInterval(function(){updateHubTimes();},1000);
 })();
 
 /* ================= INIT ================= */
-setNowPlaying(showName(NOW.show)+' — demo stream','Host to be announced · Featured author '+authorName(NOW.guest)+' · “'+bookTitle(NOW.book)+'”');
+setNowPlaying(FEATURED_TITLE,FEATURED_SUB,'featured');
 go('home');
