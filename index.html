@@ -85,15 +85,23 @@
 
 <div class="player" id="player" aria-label="Author Spotlight Audiobook player">
   <div class="player-in">
-    <button class="pplay" id="pPlay" aria-label="Open the Dream Count audiobook sample">▶</button>
-    <button class="pmeta" id="pMeta" aria-label="Author Spotlight Audiobook: Dream Count by Chimamanda Ngozi Adichie — open the official sample">
-      <b id="pTitle">Author Spotlight Audiobook — Dream Count · Chimamanda Ngozi Adichie</b>
-      <small id="pSub">Dream Count · Chimamanda Ngozi Adichie · Official sample — tap to listen</small>
-    </button>
+    <button class="pplay" id="pPlay" aria-label="Play the Dream Count official audiobook sample" aria-pressed="false">▶</button>
+    <div class="pbody">
+      <button class="pmeta" id="pMeta" aria-label="Author Spotlight Audiobook: Dream Count by Chimamanda Ngozi Adichie — play the official sample">
+        <b id="pTitle">Author Spotlight Audiobook — Dream Count · Chimamanda Ngozi Adichie</b>
+        <small id="pSub">Dream Count · Chimamanda Ngozi Adichie · Official sample — tap to listen</small>
+      </button>
+      <div class="pprogress" id="pProgress">
+        <input type="range" id="pSeek" min="0" max="0" step="0.1" value="0" disabled aria-label="Seek within the Dream Count audiobook sample">
+        <span id="ptime">0:00 / --:--</span>
+      </div>
+      <a id="pfbk" href="https://www.penguinrandomhouse.com/books/753002/dream-count-by-chimamanda-ngozi-adichie/" target="_blank" rel="noopener" hidden>Listen at Penguin Random House ↗</a>
+    </div>
     <button class="pbtn" id="pMin" aria-label="Minimize player" aria-expanded="true">–</button>
     <button class="pbtn" id="pClose" aria-label="Close player">✕</button>
   </div>
 </div>
+<audio id="sampleAudio" preload="none" src="https://assetbucketpublic.7169.prh.com/9780/593/914/847/asset-type-id-audio-samples/9780593914847_CLM192_1_r1.mp3"></audio>
 <button id="playerReopen" aria-label="Show the Author Spotlight Audiobook player">♪</button>
 
 <canvas id="snowCanvas" aria-hidden="true"></canvas>

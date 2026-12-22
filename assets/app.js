@@ -2113,9 +2113,12 @@ var FEATURED_TITLE='Author Spotlight Audiobook — Dream Count · Chimamanda Ngo
 var FEATURED_SUB='Dream Count · Chimamanda Ngozi Adichie · Official sample — tap to listen';
 function setNowPlaying(title,sub,mode){
  state.playerMode=mode||'featured';
+ if(state.playerMode==='concept'&&sampleAudio&&!sampleAudio.paused)sampleAudio.pause();
  document.getElementById('pTitle').textContent=title;
- document.getElementById('pSub').textContent=sub;
- document.getElementById('pMeta').setAttribute('aria-label',state.playerMode==='concept'?('Episode concept preview: '+title):'Author Spotlight Audiobook: Dream Count by Chimamanda Ngozi Adichie — open the official sample');
+ document.getElementById('pSub').textContent=state.playerMode==='featured'?sampleSubText():sub;
+ document.getElementById('pProgress').hidden=state.playerMode!=='featured';
+ if(state.playerMode==='concept')document.getElementById('pfbk').hidden=true;
+ document.getElementById('pMeta').setAttribute('aria-label',state.playerMode==='concept'?('Episode concept preview: '+title):'Author Spotlight Audiobook: Dream Count by Chimamanda Ngozi Adichie — play or pause the official sample');
  syncPlayButtons();}
 function playFeatured(){
  var frame=document.querySelector('iframe.video-embed');
@@ -2123,18 +2126,61 @@ function playFeatured(){
  if(frame){frame.scrollIntoView({behavior:'smooth',block:'center'});
   toast('Press play on the video — Chimamanda Ngozi Adichie: The Waterstones Interview');}
  syncPlayButtons();}
-function playAudiobookSpotlight(){
- if(state.playerMode!=='featured')setNowPlaying(FEATURED_TITLE,FEATURED_SUB,'featured');
- var sample=document.getElementById('audiobookSample');
- if(!sample){go('home');sample=document.getElementById('audiobookSample');}
- if(sample){
-  sample.scrollIntoView({behavior:'smooth',block:'center'});
-  sample.classList.add('flash');
-  setTimeout(function(){sample.classList.remove('flash')},2600);
-  var frame=sample.querySelector('iframe');
-  if(frame)setTimeout(function(){try{frame.focus({preventScroll:true})}catch(e){}},700);
-  toast('Press play on the official Dream Count audiobook sample');}
+/* The pill plays the official Penguin Random House sample directly in place —
+   no scrolling, no dropping down to the spotlight (its embed stays as a secondary option). */
+var sampleAudio=document.getElementById('sampleAudio');
+var sampleState='idle'; /* idle | loading | playing | paused | ended | error */
+function fmtTime(sec){
+ if(!isFinite(sec)||sec<0)return '--:--';
+ sec=Math.floor(sec);var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+ return (h?h+':'+(m<10?'0':''):'')+m+':'+(s<10?'0':'')+s;}
+function sampleSubText(){
+ if(sampleState==='playing')return 'Playing · Dream Count · Official sample — tap to pause';
+ if(sampleState==='loading')return 'Dream Count · Official sample — loading…';
+ if(sampleState==='paused')return 'Paused · Dream Count · Official sample — tap to resume';
+ if(sampleState==='ended')return 'Sample finished · Dream Count — tap to listen again';
+ if(sampleState==='error')return 'The sample could not load here — tap to retry, or listen at the publisher';
+ return FEATURED_SUB;}
+function syncSampleUI(){
+ if(state.playerMode==='featured')document.getElementById('pSub').textContent=sampleSubText();
+ var dur=sampleAudio.duration,cur=sampleAudio.currentTime||0;
+ document.getElementById('ptime').textContent=fmtTime(cur)+' / '+fmtTime(dur);
+ var seek=document.getElementById('pSeek');
+ if(isFinite(dur)&&dur>0){seek.max=dur;seek.disabled=false;
+  if(document.activeElement!==seek)seek.value=cur;
+  seek.style.setProperty('--fill',(cur/dur*100)+'%');}
+ else{seek.disabled=true;seek.style.setProperty('--fill','0%');}
  syncPlayButtons();}
+function toggleSample(){
+ if(state.playerMode!=='featured'){setNowPlaying(FEATURED_TITLE,FEATURED_SUB,'featured');}
+ if(!sampleAudio.paused&&!sampleAudio.ended){sampleAudio.pause();return;}
+ if(state.playing){state.playing=false;stopAudio();}
+ document.getElementById('pfbk').hidden=true;
+ if(sampleState==='error'||sampleAudio.error)sampleAudio.load();
+ if(sampleAudio.ended)sampleAudio.currentTime=0;
+ sampleState='loading';syncSampleUI();
+ var p=sampleAudio.play();
+ if(p&&p.catch)p.catch(function(){if(sampleAudio.paused&&sampleState==='loading')sampleError();});}
+function sampleError(){
+ sampleState='error';state.featuredPlaying=false;
+ document.getElementById('pfbk').hidden=state.playerMode!=='featured';
+ syncSampleUI();}
+sampleAudio.addEventListener('playing',function(){sampleState='playing';state.featuredPlaying=true;syncSampleUI();});
+sampleAudio.addEventListener('waiting',function(){if(!sampleAudio.paused){sampleState='loading';syncSampleUI();}});
+sampleAudio.addEventListener('pause',function(){
+ state.featuredPlaying=false;
+ if(sampleState!=='error')sampleState=sampleAudio.ended?'ended':(sampleAudio.currentTime>0?'paused':'idle');
+ syncSampleUI();});
+sampleAudio.addEventListener('ended',function(){sampleState='ended';state.featuredPlaying=false;syncSampleUI();});
+sampleAudio.addEventListener('loadedmetadata',syncSampleUI);
+sampleAudio.addEventListener('durationchange',syncSampleUI);
+sampleAudio.addEventListener('timeupdate',syncSampleUI);
+sampleAudio.addEventListener('error',function(){if(sampleState==='loading'||sampleState==='playing')sampleError();});
+document.getElementById('pSeek').addEventListener('input',function(){
+ var dur=sampleAudio.duration;
+ if(isFinite(dur)&&dur>0){sampleAudio.currentTime=parseFloat(this.value);
+  this.style.setProperty('--fill',(sampleAudio.currentTime/dur*100)+'%');
+  document.getElementById('ptime').textContent=fmtTime(sampleAudio.currentTime)+' / '+fmtTime(dur);}});
 function setStreamSource(){
   if(state.streamUrl){audio.src=state.streamUrl}else{audio.removeAttribute('src');audio.load()}
  if(state.playing){stopAudio();startAudio();}}
@@ -2167,16 +2213,21 @@ function startAudio(){
  else startDemoTone();}
 function stopAudio(){try{audio.pause()}catch(e){}stopDemoTone();}
 function togglePlay(){
+ if(!state.playing&&sampleAudio&&!sampleAudio.paused)sampleAudio.pause();
  state.playing=!state.playing;
  if(state.playing){startAudio();toast(state.streamUrl?'Playing live stream':'Episode concept preview tone — recording date TBA')}
  else stopAudio();
  syncPlayButtons();}
 function syncPlayButtons(){
- var pPlaying=state.playing||state.featuredPlaying;
- document.getElementById('pPlay').textContent=pPlaying?'❚❚':'▶';
- document.getElementById('pPlay').setAttribute('aria-label',state.playerMode==='concept'
+ var samplePlaying=!!(sampleAudio&&!sampleAudio.paused&&!sampleAudio.ended);
+ state.featuredPlaying=samplePlaying;
+ var pPlaying=state.playerMode==='concept'?state.playing:samplePlaying;
+ var pPlay=document.getElementById('pPlay');
+ pPlay.textContent=pPlaying?'❚❚':'▶';
+ pPlay.setAttribute('aria-pressed',pPlaying?'true':'false');
+ pPlay.setAttribute('aria-label',state.playerMode==='concept'
   ?(state.playing?'Pause episode concept preview':'Play episode concept preview')
-  :'Open the Dream Count audiobook sample');
+  :(samplePlaying?'Pause the Dream Count official audiobook sample':'Play the Dream Count official audiobook sample'));
  document.getElementById('player').classList.toggle('playing',pPlaying);
  var nc=document.getElementById('nowcard');if(nc)nc.classList.toggle('playing',state.playing);
  document.querySelectorAll('[data-toggle-play]').forEach(function(b){
@@ -2185,8 +2236,8 @@ function syncPlayButtons(){
   b.textContent=state.playing?b.textContent.replace('▶','❚❚').replace('Play','Pause')
                              :b.textContent.replace('❚❚','▶').replace('Pause','Play');});
  document.querySelectorAll('.ph-card').forEach(function(c){c.classList.toggle('playing',state.playing)});}
-document.getElementById('pPlay').onclick=function(){if(state.playerMode==='concept')togglePlay();else playAudiobookSpotlight();};
-document.getElementById('pMeta').onclick=function(){if(state.playerMode==='concept')togglePlay();else playAudiobookSpotlight();};
+document.getElementById('pPlay').onclick=function(){if(state.playerMode==='concept')togglePlay();else toggleSample();};
+document.getElementById('pMeta').onclick=function(){if(state.playerMode==='concept')togglePlay();else toggleSample();};
 document.getElementById('pMin').onclick=function(){
  var pl=document.getElementById('player');var min=pl.classList.toggle('min');
  this.textContent=min?'+':'–';
@@ -2194,6 +2245,7 @@ document.getElementById('pMin').onclick=function(){
  this.setAttribute('aria-expanded',min?'false':'true');
  toast(min?'Player minimized':'Player expanded');};
 document.getElementById('pClose').onclick=function(){
+ if(sampleAudio&&!sampleAudio.paused)sampleAudio.pause();
  document.getElementById('player').classList.add('hidden');
  document.getElementById('playerReopen').classList.add('show');
  document.body.classList.add('player-closed');
