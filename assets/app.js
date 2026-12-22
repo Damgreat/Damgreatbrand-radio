@@ -182,6 +182,12 @@ function episodeCard(e){
  '<p><span class="demobadge">Programme concept — date TBA</span></p>'+
  '<div class="foot"><button class="btn small gold" data-go="book:'+e.book+'">View Book</button>'+
  '<button class="btn small light" data-save="'+e.id+'">'+(state.saves[e.id]?'Saved ✓':'Save')+'</button></div></article>';}
+function audiobookSampleHTML(theme){
+ return '<div class="audiobook-sample'+(theme?' '+theme:'')+'" id="audiobookSample">' +
+ '<p class="ab-label">Listen to the audiobook sample — courtesy of Penguin Random House Audio</p>' +
+ '<p class="ab-sub"><em>Dream Count</em> read by Chimamanda Ngozi Adichie, Sandra Okuboyejo, A\u2019rese Emokpae and Janina Edwards · 19 hrs 4 mins · Random House Audio, 4 March 2025. Tap play to hear the official sample.</p>' +
+ '<iframe src="https://www.penguinrandomhouseaudio.com/embed/mini/9780593914847" title="Dream Count official audiobook sample player — Penguin Random House Audio" loading="lazy" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+ '<p class="ab-credit">Audiobook ISBN 9780593914847 · <a href="https://www.penguinrandomhouse.com/books/753002/dream-count-by-chimamanda-ngozi-adichie/" target="_blank" rel="noopener">Dream Count at the publisher ↗</a></p></div>';}
 function featuredVideoHTML(eyebrow,extraBtn,compact){
  var dc=byId(BOOKS,'b16');
  return '<article id="realpod" class="realpod'+(compact?' compact':'')+'" aria-label="Featured video: Chimamanda Ngozi Adichie, The Waterstones Interview">' +
@@ -681,7 +687,7 @@ function viewHome(){
  '<div class="marqband"><div class="marquee" aria-label="Podcast platforms we are preparing for"><div class="track">'+marquee+'</div></div>'+
  '<p class="marqnote">Podcast-platform distribution is in preparation — these are the platforms we are getting ready for, not current listings.</p></div>'+
  /* 3b real author spotlight (contemporary editorial pick) */
- '<section class="band navy"><div class="wrap"><div class="spotlight-grid">'+
+ '<section class="band navy spotlight-band"><div class="wrap"><div class="spotlight-grid">'+
  '<div>'+bookMockHTML()+'</div>'+
  '<div class="spotlight-copy"><p class="eyebrow pill">Real Author Spotlight · Editorial pick</p>'+
  '<h2>Chimamanda Ngozi <em style="color:var(--gold2)">Adichie</em></h2>'+
@@ -689,6 +695,7 @@ function viewHome(){
  '<p>Our contemporary editorial pick is a real book by a living writer we admire. In <strong>Dream Count</strong>, four women — Chiamaka, Zikora, Omelogor and Kadiatou — take stock of the loves they chose, the ones they let go, and the lives those choices made. It is a story of longing, desire, friendship and the price of wanting more.</p>'+
  '<p>Adichie grew up in Nigeria and divides her time between Nigeria and the United States. Readers know her for <em>Purple Hibiscus</em>, <em>Half of a Yellow Sun</em>, <em>Americanah</em> and <em>We Should All Be Feminists</em>; she is a MacArthur Fellowship recipient.</p>'+
  '<div class="spotlight-details"><span><b>Publisher</b>Knopf</span><span><b>Published</b>4 March 2025</span><span><b>Pages</b>416</span><span><b>ISBN</b>9780593802724</span></div>'+
+ audiobookSampleHTML()+
  '<div class="btnrow"><a class="btn gold" href="https://www.penguinrandomhouse.com/books/753002/dream-count-by-chimamanda-ngozi-adichie/" target="_blank" rel="noopener">View at Publisher ↗</a>'+
  '<button class="btn ghost" data-go="books">Browse the Shelf</button>'+
  '<button class="btn ghost" data-go="author:a11">About the Author</button></div>'+
@@ -696,15 +703,16 @@ function viewHome(){
  '</div></div></div></section>'+
  /* 3c editorial shelf (25 real living authors, editorial picks) */
  '<section class="band ivory"><div class="wrap">'+
- chead('Featured Authors · Contemporary','The Editorial <em>Shelf</em>','Twenty-five real, living authors our editors recommend — from Nigeria, Ghana and South Korea to the United Kingdom, Ireland, Poland, Canada and the United States — every book verified against its publisher’s record, with its real cover, ISBN and edition. This is the standard of company your book keeps on Book Radio.')+
+ chead('Featured Authors · Contemporary','The Editorial <em>Shelf</em>','Six of the twenty-five real, living authors our editors recommend — every book verified against its publisher’s record, with its real cover, ISBN and edition. This is the standard of company your book keeps on Book Radio.')+
  '<div class="truststrip"><span>25 verified titles · 25 authors</span><span>Every title verified against publisher records</span><span>Real ISBNs, real editions</span><span>Covers © respective publishers</span></div>'+
- '<div class="shelfgrid">'+BOOKS.filter(function(b){return b.contemporary}).map(function(b){
+ '<div class="shelfgrid">'+['b16','b21','b2','b4','b6','b22'].map(function(id){return byId(BOOKS,id)}).filter(Boolean).map(function(b){
    return '<article class="shelfcard">'+bookMockHTML(b,true)+
    '<p class="auth">'+esc(authorName(b.author))+'</p><h3>'+esc(b.title)+'</h3>'+
    '<p class="note">'+esc(b.note||'')+'</p><p class="pub">'+esc(b.publisher)+' · '+esc(b.pubDate.slice(-4))+'</p>'+
    '<div class="foot"><button class="btn small gold" data-go="book:'+b.id+'">View Book</button>'+
    '<a class="btn small light" href="'+b.read+'" target="_blank" rel="noopener">Publisher ↗</a></div></article>'}).join('')+'</div>'+
- '<p style="text-align:center;color:var(--mut);margin-top:26px">An editorial shelf, chosen by our desk. These authors have not been interviewed by Book Radio, and their inclusion is a recommendation — not an endorsement or a paid placement.</p>'+
+ '<div class="btnrow" style="justify-content:center;margin-top:30px"><button class="btn gold" data-go="books">View all 25 on the Bookshelf</button></div>'+
+ '<p style="text-align:center;color:var(--mut);margin-top:18px">An editorial shelf, chosen by our desk. These authors have not been interviewed by Book Radio, and their inclusion is a recommendation — not an endorsement or a paid placement.</p>'+
  '<div class="shelfcta"><p class="eyebrow" style="margin:0">For authors</p>'+
  '<h3>Written a book of your own?</h3>'+
  '<p>List it where readers already come for real books. Apply to be featured on the shelf, or book an interview and tell the story behind your book on air.</p>'+
@@ -1212,6 +1220,7 @@ function viewAuthor(id){
  '<p style="color:var(--mut);line-height:1.65">'+esc(a.bio)+'</p>'+
  '<dl class="kv"><dt>Era</dt><dd>'+esc(a.years)+'</dd><dt>Country</dt><dd>'+esc(a.country)+'</dd><dt>Language</dt><dd>'+esc(a.lang)+'</dd><dt>Genres</dt><dd>'+esc(a.genres.join(', '))+'</dd>'+
  '<dt>Source</dt><dd><a href="'+a.src+'" target="_blank" rel="noopener" style="color:#8a6a25;font-weight:700">'+esc(books.length?(books[0].credit||(books[0].publisher+' / Penguin Random House')):'Publisher')+' ↗</a></dd></dl>'+
+ (a.id==='a11'?audiobookSampleHTML('light'):'')+
  '<p style="color:var(--mut);line-height:1.6">Contemporary editorial pick: featured by our desk as a recommendation. '+esc(a.name)+' has not been interviewed by Book Radio and this listing is not an endorsement.</p>'+
  '<div class="btnrow"><button class="btn gold" data-follow="'+a.id+'">'+(state.follows[a.id]?'Following ✓':'Follow Author')+'</button>'+
  '<button class="btn light" data-go="clubs">Join a Book Club</button></div></div></div>'+
@@ -1265,6 +1274,7 @@ function viewBook(id){
  '<button class="btn light" data-go="author:'+a.id+'">About the Author</button>'+
  '<button class="btn light" data-go="clubs">Discuss in a Book Club</button>'+
  '<button class="btn light" data-go="book-chat">Book Chat</button></div>'+
+ (b.id==='b16'?audiobookSampleHTML('light'):'')+
  '<p class="srcnote" style="margin-top:16px">Where to find it: <a href="'+b.read+'" target="_blank" rel="noopener">'+esc(b.credit||b.publisher)+' (publisher)</a> · Cover: '+esc(b.credit||(b.publisher+' / Penguin Random House'))+'. An editorial recommendation — not an interview, endorsement or paid placement.</p>'+
  '<h2 style="margin:30px 0 14px">Readings & Discussions</h2>'+(eps.length?'<div class="grid2">'+eps.map(episodeCard).join('')+'</div>':'<div class="empty">No planned sessions yet — dates to be announced.</div>')+
  (related.length?'<h2 style="margin:30px 0 14px">Readers Also Explored</h2><div class="grid2">'+related.map(bookCard).join('')+'</div>':'')+
@@ -2027,7 +2037,7 @@ document.addEventListener('click',function(e){
  if(t.dataset.remind){var rid=t.dataset.remind;state.reminders[rid]=!state.reminders[rid];toast(state.reminders[rid]?'Interest registered — we will announce the date':'Registration removed');go(state.route);return}
  if(t.dataset.join){var cid=t.dataset.join;state.joined[cid]=!state.joined[cid];toast(state.joined[cid]?'Welcome to the club':'Left the club');go(state.route);return}
  if(t.dataset.plan){state.plan=t.dataset.plan;toast(state.plan==='free'?'You are on the Free plan':'Demo plan updated to '+state.plan+' — checkout connects with Stripe/Paystack');go(state.route);return}
- if(t.dataset.playEp){var ep=byId(EPISODES,t.dataset.playEp);setNowPlaying(ep.title,showName(ep.show)+' · featuring the work of '+authorName(ep.guest)+' · “'+bookTitle(ep.book)+'” · date TBA','concept');if(!state.playing)togglePlay();toast('Episode concept preview: '+ep.title+' — recording date TBA');return}
+ if(t.dataset.playEp){var ep=byId(EPISODES,t.dataset.playEp);document.getElementById('player').classList.remove('hidden','min');document.getElementById('playerReopen').classList.remove('show');document.body.classList.remove('player-closed');setNowPlaying(ep.title,showName(ep.show)+' · featuring the work of '+authorName(ep.guest)+' · “'+bookTitle(ep.book)+'” · date TBA','concept');if(!state.playing)togglePlay();toast('Episode concept preview: '+ep.title+' — recording date TBA');return}
  if(t.dataset.react){state.reactions[t.dataset.react]++;go(state.route);return}
  if(t.dataset.article){var art=byId(NEWS,t.dataset.article);if(art){openModal('<p class="kicker">'+esc(art.kicker)+'</p><h2>'+esc(art.title)+'</h2><p style="line-height:1.7;color:#444">'+esc(art.body)+'</p><div class="btnrow"><button class="btn gold" data-go="book:'+art.book+'" onclick="closeModal()">View the Book</button><button class="btn light" data-go="news" onclick="closeModal()">Back to Features</button></div>')}return}
  if(t.dataset.subNext){advanceSubmission(t.dataset.subNext);return}
@@ -2099,22 +2109,31 @@ searchInput.addEventListener('input',function(){
 /* ================= PLAYER ================= */
 var audio=document.getElementById('streamAudio');
 var audioCtx=null,demoNodes=null;
-document.getElementById('pWave').innerHTML=waveHTML(18);
-var FEATURED_TITLE='Chimamanda Ngozi Adichie: The Waterstones Interview';
-var FEATURED_SUB='The Waterstones Podcast · Guest: Chimamanda Ngozi Adichie · 4 March 2025 · ~20 min';
+var FEATURED_TITLE='Author Spotlight Audiobook — Dream Count · Chimamanda Ngozi Adichie';
+var FEATURED_SUB='Dream Count · Chimamanda Ngozi Adichie · Official sample — tap to listen';
 function setNowPlaying(title,sub,mode){
  state.playerMode=mode||'featured';
  document.getElementById('pTitle').textContent=title;
  document.getElementById('pSub').textContent=sub;
- var pd=document.getElementById('pDemo');
- if(pd)pd.textContent=state.playerMode==='concept'?'Episode concept · preview tone':'Featured video · The Waterstones Podcast';
+ document.getElementById('pMeta').setAttribute('aria-label',state.playerMode==='concept'?('Episode concept preview: '+title):'Author Spotlight Audiobook: Dream Count by Chimamanda Ngozi Adichie — open the official sample');
  syncPlayButtons();}
 function playFeatured(){
- if(state.playerMode!=='featured')setNowPlaying(FEATURED_TITLE,FEATURED_SUB,'featured');
  var frame=document.querySelector('iframe.video-embed');
  if(!frame){go('live-video');frame=document.querySelector('iframe.video-embed');}
  if(frame){frame.scrollIntoView({behavior:'smooth',block:'center'});
   toast('Press play on the video — Chimamanda Ngozi Adichie: The Waterstones Interview');}
+ syncPlayButtons();}
+function playAudiobookSpotlight(){
+ if(state.playerMode!=='featured')setNowPlaying(FEATURED_TITLE,FEATURED_SUB,'featured');
+ var sample=document.getElementById('audiobookSample');
+ if(!sample){go('home');sample=document.getElementById('audiobookSample');}
+ if(sample){
+  sample.scrollIntoView({behavior:'smooth',block:'center'});
+  sample.classList.add('flash');
+  setTimeout(function(){sample.classList.remove('flash')},2600);
+  var frame=sample.querySelector('iframe');
+  if(frame)setTimeout(function(){try{frame.focus({preventScroll:true})}catch(e){}},700);
+  toast('Press play on the official Dream Count audiobook sample');}
  syncPlayButtons();}
 function setStreamSource(){
   if(state.streamUrl){audio.src=state.streamUrl}else{audio.removeAttribute('src');audio.load()}
@@ -2124,7 +2143,7 @@ function startDemoTone(){
   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==='suspended')audioCtx.resume();
   var gain=audioCtx.createGain();gain.gain.value=0.0001;
-  var vol=document.getElementById('pVol').value/100;
+  var vol=0.7;
   gain.gain.linearRampToValueAtTime(0.05*vol,audioCtx.currentTime+0.6);
   var filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=900;
   var oscs=[220,277.18,329.63].map(function(f,i){
@@ -2143,7 +2162,7 @@ function stopDemoTone(){
   var nodes=demoNodes;setTimeout(function(){nodes.oscs.forEach(function(o){try{o.stop()}catch(e){}})},350);}catch(e){}
  demoNodes=null;}
 function startAudio(){
- if(state.streamUrl){audio.volume=document.getElementById('pVol').value/100;
+ if(state.streamUrl){audio.volume=0.7;
   var p=audio.play();if(p&&p.catch)p.catch(function(){toast('Stream could not start — please try again shortly')});}
  else startDemoTone();}
 function stopAudio(){try{audio.pause()}catch(e){}stopDemoTone();}
@@ -2157,7 +2176,7 @@ function syncPlayButtons(){
  document.getElementById('pPlay').textContent=pPlaying?'❚❚':'▶';
  document.getElementById('pPlay').setAttribute('aria-label',state.playerMode==='concept'
   ?(state.playing?'Pause episode concept preview':'Play episode concept preview')
-  :(state.featuredPlaying?'Pause the featured video':'Watch the featured video'));
+  :'Open the Dream Count audiobook sample');
  document.getElementById('player').classList.toggle('playing',pPlaying);
  var nc=document.getElementById('nowcard');if(nc)nc.classList.toggle('playing',state.playing);
  document.querySelectorAll('[data-toggle-play]').forEach(function(b){
@@ -2166,24 +2185,23 @@ function syncPlayButtons(){
   b.textContent=state.playing?b.textContent.replace('▶','❚❚').replace('Play','Pause')
                              :b.textContent.replace('❚❚','▶').replace('Pause','Play');});
  document.querySelectorAll('.ph-card').forEach(function(c){c.classList.toggle('playing',state.playing)});}
-document.getElementById('pPlay').onclick=function(){if(state.playerMode==='concept')togglePlay();else playFeatured();};
-document.getElementById('pVol').addEventListener('input',function(){
- audio.volume=this.value/100;
- if(demoNodes)demoNodes.gain.gain.value=0.05*(this.value/100);});
-document.getElementById('pMute').onclick=function(){
- audio.muted=!audio.muted;
- if(demoNodes)demoNodes.gain.gain.value=audio.muted?0:0.05*(document.getElementById('pVol').value/100);
- this.textContent=audio.muted?'🔇':'🔊';
- this.setAttribute('aria-label',audio.muted?'Unmute':'Mute');};
+document.getElementById('pPlay').onclick=function(){if(state.playerMode==='concept')togglePlay();else playAudiobookSpotlight();};
+document.getElementById('pMeta').onclick=function(){if(state.playerMode==='concept')togglePlay();else playAudiobookSpotlight();};
 document.getElementById('pMin').onclick=function(){
  var pl=document.getElementById('player');var min=pl.classList.toggle('min');
  this.textContent=min?'+':'–';
  this.setAttribute('aria-label',min?'Expand player':'Minimize player');
  this.setAttribute('aria-expanded',min?'false':'true');
  toast(min?'Player minimized':'Player expanded');};
-document.getElementById('pFav').onclick=function(){
- state.fav=!state.fav;this.textContent=state.fav?'♥':'♡';this.classList.toggle('on',state.fav);
- toast(state.fav?'Program added to favorites':'Removed from favorites');};
+document.getElementById('pClose').onclick=function(){
+ document.getElementById('player').classList.add('hidden');
+ document.getElementById('playerReopen').classList.add('show');
+ document.body.classList.add('player-closed');
+ toast('Player closed — tap ♪ to bring it back');};
+document.getElementById('playerReopen').onclick=function(){
+ document.getElementById('player').classList.remove('hidden');
+ this.classList.remove('show');
+ document.body.classList.remove('player-closed');};
 
 /* ================= TICKERS ================= */
 setInterval(function(){

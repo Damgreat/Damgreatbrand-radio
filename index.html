@@ -83,25 +83,18 @@
   <nav id="bottomnav"></nav>
 </div>
 
-<div class="player" id="player" aria-label="Featured video player">
+<div class="player" id="player" aria-label="Author Spotlight Audiobook player">
   <div class="player-in">
-    <div class="player-top">
-      <div class="pmeta">
-        <span class="livedot"><i></i><span id="pDemo">Featured video · The Waterstones Podcast</span></span>
-        <b id="pTitle">Chimamanda Ngozi Adichie: The Waterstones Interview</b>
-        <small id="pSub">The Waterstones Podcast · Guest: Chimamanda Ngozi Adichie · 4 March 2025 · ~20 min</small>
-      </div>
-      <button class="pplay" id="pPlay" aria-label="Watch the featured video">▶</button>
-    </div>
-    <div class="player-controls">
-      <button class="pbtn" id="pMute" aria-label="Mute">🔊</button>
-      <input type="range" id="pVol" min="0" max="100" value="70" aria-label="Volume">
-      <button class="pbtn" id="pFav" aria-label="Favorite this program">♡</button>
-      <button class="pbtn" id="pMin" aria-label="Minimize player" aria-expanded="true">–</button>
-    </div>
-    <div class="wave" id="pWave" aria-hidden="true"></div>
+    <button class="pplay" id="pPlay" aria-label="Open the Dream Count audiobook sample">▶</button>
+    <button class="pmeta" id="pMeta" aria-label="Author Spotlight Audiobook: Dream Count by Chimamanda Ngozi Adichie — open the official sample">
+      <b id="pTitle">Author Spotlight Audiobook — Dream Count · Chimamanda Ngozi Adichie</b>
+      <small id="pSub">Dream Count · Chimamanda Ngozi Adichie · Official sample — tap to listen</small>
+    </button>
+    <button class="pbtn" id="pMin" aria-label="Minimize player" aria-expanded="true">–</button>
+    <button class="pbtn" id="pClose" aria-label="Close player">✕</button>
   </div>
 </div>
+<button id="playerReopen" aria-label="Show the Author Spotlight Audiobook player">♪</button>
 
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <button id="snowToggle" aria-pressed="true">❄ Stop snow</button>

@@ -768,10 +768,43 @@ footer .fine{text-align:center;padding:22px 0 30px}
 .spotlight-copy .eyebrow.pill{display:inline-block;width:fit-content;max-width:100%}
 @media(max-width:900px){.spotlight-grid{grid-template-columns:1fr;gap:18px}.bookmock-stage{padding:30px 44px 52px}}
 @media(prefers-reduced-motion:reduce){.bookmock{transition:none}.bookmock-stage:hover .bookmock{transform:rotateY(33deg) rotateX(3deg)}}
+/* compact spotlight + official audiobook sample */
+.band.spotlight-band{padding:44px 0 52px}
+.spotlight-band .spotlight-grid{grid-template-columns:.72fr 1.28fr;gap:38px}
+.spotlight-band .bookmock-stage{padding:16px 34px 34px}
+.spotlight-band .bookmock{--depth:52px;width:min(206px,50vw)}
+.spotlight-band .bookshadow{width:min(260px,62vw);bottom:18px;height:36px}
+.spotlight-band .covercredit{margin-top:10px;font-size:13.5px}
+.spotlight-band .spotlight-copy h2{font-size:clamp(30px,3.6vw,42px);margin:8px 0 2px}
+.spotlight-band .spotlight-copy .booktitle{font-size:clamp(21px,2.4vw,27px);margin:0 0 10px}
+.spotlight-band .spotlight-copy p{font-size:17px;line-height:1.55;margin:8px 0}
+.spotlight-band .spotlight-details{gap:8px;margin:14px 0}
+.spotlight-band .spotlight-details span{padding:5px 12px;font-size:14.5px}
+.spotlight-band .btn{padding:10px 20px;font-size:16px}
+.audiobook-sample{margin:16px 0 18px;padding:14px 16px 12px;border:1px solid #2a405f;border-radius:14px;background:#0d1c31;max-width:560px}
+.audiobook-sample .ab-label{margin:0;color:var(--gold2);font-family:Oswald,Arial,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.audiobook-sample .ab-sub{margin:5px 0 10px;color:#c3cede;font-size:15px;line-height:1.45}
+.audiobook-sample iframe{display:block;width:100%;height:110px;border:0;border-radius:10px;background:#fff}
+.audiobook-sample .ab-credit{margin:9px 0 0;color:#8fa2ba;font-size:14px;line-height:1.45}
+.audiobook-sample .ab-credit a{color:var(--gold2);font-weight:700}
+.audiobook-sample.light{background:#fffdf8;border-color:var(--line)}
+.audiobook-sample.light .ab-label{color:#8a6a25}
+.audiobook-sample.light .ab-sub{color:var(--mut)}
+.audiobook-sample.light .ab-credit{color:var(--mut)}
+.audiobook-sample.light .ab-credit a{color:#8a6a25}
+@media(max-width:900px){
+ .band.spotlight-band{padding:32px 0 40px}
+ .spotlight-band .spotlight-grid{grid-template-columns:1fr;gap:6px}
+ .spotlight-band .bookmock-stage{padding:12px 28px 28px}
+ .spotlight-band .bookmock{--depth:44px;width:min(168px,46vw)}
+ .spotlight-band .spotlight-copy p{font-size:16.5px}
+ .audiobook-sample{max-width:none;padding:12px 12px 10px}
+ .audiobook-sample iframe{height:104px}
+}
 
 /* ===== Contemporary Authors shelf ===== */
 .spotlight-copy .eyebrow.pill{font-size:12px;letter-spacing:.2em}
-.shelfgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.shelfgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1020px;margin:0 auto}
 .shelfcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 16px 22px;text-align:center;box-shadow:0 14px 34px rgba(11,22,38,.08);display:flex;flex-direction:column}
 .shelfcard .auth{font-family:Oswald,Arial,sans-serif;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#8a6a25;margin:6px 0 2px}
 .shelfcard h3{font-size:22px;line-height:1.2;margin:2px 0 6px}
@@ -1093,3 +1126,55 @@ footer .cols button.active:not(.logo):before{content:"● ";font-size:9px;vertic
  .podtile{aspect-ratio:4/3}
 }
 @media (max-width:760px){.player-controls{display:none}.player-in{padding:10px 14px}.player .pplay{width:44px;height:44px}.player .pmeta b{font-size:16px}.hero .btn{padding:13px 20px}.hero .cta-row{gap:10px}}
+
+/* ===== Slim floating player: Author Spotlight Audiobook =====
+   One compact pill bar (play + one-line title + minimize/close) instead of
+   the tall card, so it never covers hero CTAs, buttons or the footer.
+   Page bottom padding matches the bar height at every width. */
+body{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.hero{padding-bottom:96px}
+.player{width:min(560px,calc(100% - 24px));bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.player-in{display:flex;align-items:center;gap:11px;padding:9px 10px 9px 9px;width:auto}
+.player .pplay{width:42px;height:42px;font-size:16px;margin:0;flex:none}
+.player .pmeta{flex:1;min-width:0;background:none;border:0;color:#fff;text-align:left;padding:2px 0;min-height:0}
+.player .pmeta b{display:block;font-family:"Playfair Display",serif;font-size:16.5px;line-height:1.25;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .pmeta small{display:block;color:#9fb0c4;font-size:13.5px;line-height:1.3;margin-top:1px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .pmeta:hover b{color:var(--gold2)}
+.player .pbtn{width:32px;height:40px;font-size:17px;color:#c3cede;flex:none}
+.player .pbtn:hover{color:var(--gold2)}
+.player.min{width:auto}
+.player.min .pmeta,.player.min #pClose{display:none}
+.player.min .player-in{padding:7px 10px 7px 7px;gap:6px}
+.player.hidden{display:none}
+#playerReopen{display:none;position:fixed;right:14px;z-index:80;width:46px;height:46px;border-radius:50%;
+ border:1px solid var(--gold);background:rgba(10,24,48,.97);color:var(--gold2);font-size:20px;
+ bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ box-shadow:0 14px 34px rgba(0,0,0,.45)}
+#playerReopen.show{display:grid;place-items:center}
+body.player-closed{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.toast{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#snowToggle{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:7px 15px;font-size:14.5px}
+.audiobook-sample{scroll-margin-top:96px;transition:box-shadow .3s ease,border-color .3s ease}
+.audiobook-sample.flash{border-color:var(--gold);box-shadow:0 0 0 3px rgba(193,154,61,.55),0 18px 44px rgba(0,0,0,.4)}
+@media(prefers-reduced-motion:reduce){.audiobook-sample{transition:none}}
+@media(max-width:760px){
+ body{padding-bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ body.player-closed{padding-bottom:calc(122px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .hero{padding-bottom:148px}
+ .bottomnav{bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+ .bottomnav button{line-height:1.15;padding:8px 2px 7px}
+ .player{width:calc(100% - 16px);bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .player.min{bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .player-in{gap:9px;padding:8px 8px 8px 8px}
+ .player .pplay{width:40px;height:40px;font-size:15px}
+ .player .pmeta b{font-size:15px}
+ .player .pmeta small{font-size:12.5px}
+ .player .pbtn{width:30px}
+ #playerReopen{right:10px;bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ #snowToggle{left:10px;bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:6px 13px;font-size:13.5px}
+ .toast{bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media print{#playerReopen{display:none!important}}
