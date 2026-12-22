@@ -59,7 +59,7 @@ nav.mainnav{border-top:1px solid #22354f;display:flex;justify-content:center;gap
 .livebadge{display:inline-flex;align-items:center;gap:7px;background:var(--red);color:#fff;font-family:Oswald;font-size:12px;letter-spacing:.12em;padding:4px 10px;text-transform:uppercase;font-weight:700}
 .livebadge i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.demobadge{display:inline-block;background:#33465f;color:#dbe4ef;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;font-family:Oswald}
+.tagbadge{display:inline-block;background:#33465f;color:#dbe4ef;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;font-family:Oswald}
 .nowcard h2{margin:10px 0 4px;font-size:28px}
 .nowcard p{color:#c3cede;margin:4px 0;line-height:1.5}
 .nowcard .meta{color:#8fa2ba;font-size:14px}
@@ -1044,6 +1044,15 @@ button.ph-row:hover h3,button.ph-row:hover h4{color:var(--gold2)}
 .ep-row p{margin:3px 0 0;color:var(--mut);font-size:15.5px;line-height:1.5}
 .ep-row .acts{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
 /* featured video (official YouTube embed, The Waterstones Podcast) */
+.realep-card .ep-embed{margin-top:14px}
+.ep-embed iframe{width:100%;border:0;border-radius:12px;display:block;background:#000}
+.ep-embed iframe.yt{aspect-ratio:16/9;height:auto}
+.ep-embed iframe.sp{height:152px}
+.ep-credit{font-size:13.5px;color:var(--mut);line-height:1.55;margin:10px 0 0}
+.pasthead{grid-template-columns:104px 1fr auto}
+.pasthead .bookmock-stage.sm{padding:8px 14px 16px}
+.pasthead .bookmock.sm{width:64px}
+@media(max-width:760px){.pasthead{grid-template-columns:76px 1fr}.pasthead .bookmock.sm{width:48px}}
 .realpod{max-width:920px;margin:0 auto;background:#101f36;border:1px solid #2a405f;border-radius:20px;padding:clamp(22px,4vw,40px);color:#eef2f8;text-align:left;box-shadow:0 30px 60px rgba(11,22,38,.25);min-width:0}
 .realpod-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .realpod-head .eyebrow{margin:0;color:var(--gold2)}
