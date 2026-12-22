@@ -182,25 +182,23 @@ function episodeCard(e){
  '<p><span class="demobadge">Programme concept — date TBA</span></p>'+
  '<div class="foot"><button class="btn small gold" data-go="book:'+e.book+'">View Book</button>'+
  '<button class="btn small light" data-save="'+e.id+'">'+(state.saves[e.id]?'Saved ✓':'Save')+'</button></div></article>';}
-function realPodcastHTML(eyebrow,extraBtn,compact){
+function featuredVideoHTML(eyebrow,extraBtn,compact){
  var dc=byId(BOOKS,'b16');
- return '<article id="realpod" class="realpod'+(compact?' compact':'')+'" aria-label="Real podcast episode, audio only: The Reality of Fiction with Chimamanda Ngozi Adichie">'+
- '<div class="realpod-head"><p class="eyebrow">'+eyebrow+'</p>'+
- '<span class="realbadge"><i aria-hidden="true"></i>Real episode · Audio · Plays now</span></div>'+
- '<div class="audiopod"><div>'+bookMockHTML(dc)+'</div><div>'+
- '<h3>The Reality of Fiction with <em>Chimamanda Ngozi Adichie</em></h3>'+
- '<p class="realpod-meta"><b>What Now? with Trevor Noah</b> · Host: Trevor Noah · Guest: Chimamanda Ngozi Adichie · 20 March 2025 · 1h 38m</p>'+
- '<p class="realpod-desc">A full, real conversation — audio only, no video. Trevor Noah sits down with Chimamanda Ngozi Adichie to talk about <em>Dream Count</em>, the women at its heart, and the strange alchemy by which invented lives start to feel truer than real ones. Press play and listen.</p>'+
- '<div class="audiowave" aria-hidden="true">'+waveHTML(42)+'</div>'+
- '<div class="audiowrap"><iframe class="audio-embed" src="https://player.simplecast.com/a0d09443-67cf-448e-a0f5-3afd0e5b0c59?dark=false" '+
- 'title="Audio player: The Reality of Fiction with Chimamanda Ngozi Adichie | What Now? with Trevor Noah" '+
- 'loading="lazy" allow="autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
- '</div></div>'+
- '<div class="realpod-foot"><a class="btn gold" href="https://bit.ly/WhatNowOnSpotify" target="_blank" rel="noopener">Listen on Spotify ↗</a>'+
- '<a class="btn ghost" href="https://bit.ly/WhatNowOnApplePodcasts" target="_blank" rel="noopener">Listen on Apple Podcasts ↗</a>'+
- '<a class="btn ghost" href="https://www.youtube.com/watch?v=yfNbrC3HJpU" target="_blank" rel="noopener">Watch on YouTube ↗</a>'+
- (extraBtn||'')+'</div>'+
- '<p class="realpod-credit">Official audio embedded via Simplecast — a <em>What Now? with Trevor Noah</em> episode (SiriusXM &amp; Day Zero Productions), shared here for our readers. The episode’s own opening sponsor message is part of the official audio. It is not a DAMGREATBRAND production, and Adichie has not been interviewed by Book Radio.</p>'+
+ return '<article id="realpod" class="realpod'+(compact?' compact':'')+'" aria-label="Featured video: Chimamanda Ngozi Adichie, The Waterstones Interview">' +
+ '<div class="realpod-head"><p class="eyebrow">'+eyebrow+'</p>' +
+ '<span class="realbadge"><i aria-hidden="true"></i>Real interview · Video · ~20 min</span></div>' +
+ '<div class="audiopod"><div>'+bookMockHTML(dc)+'</div><div>' +
+ '<h3>Chimamanda Ngozi Adichie: <em>The Waterstones Interview</em></h3>' +
+ '<p class="realpod-meta"><b>The Waterstones Podcast</b> · Guest: Chimamanda Ngozi Adichie · 4 March 2025 · ~20 min</p>' +
+ '<p class="realpod-desc">Watch and learn: a real, shorter conversation in which Adichie talks about <em>Dream Count</em> — why the novel took a decade to finish, what binds its four women, and what connects them to her readers. Press play and watch.</p>' +
+ '</div></div>' +
+ '<div class="videowrap"><iframe class="video-embed" src="https://www.youtube-nocookie.com/embed/-pBazov_ROc" ' +
+ 'title="Chimamanda Ngozi Adichie: The Waterstones Interview — The Waterstones Podcast" ' +
+ 'loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+ '<div class="realpod-foot"><a class="btn gold" href="https://www.youtube.com/watch?v=-pBazov_ROc" target="_blank" rel="noopener">Watch on YouTube \u2197</a>' +
+ '<a class="btn ghost" href="https://www.waterstones.com/blog/the-waterstones-podcast-chimamanda-ngozi-adichie" target="_blank" rel="noopener">Waterstones podcast page \u2197</a>' +
+ (extraBtn||'')+'</div>' +
+ '<p class="realpod-credit">Video embedded from YouTube — <em>The Waterstones Podcast</em> interview with Chimamanda Ngozi Adichie, shared here for our readers. It is not a DAMGREATBRAND production, and Adichie has not been interviewed by Book Radio.</p>' +
  '</article>';}
 function podcastCard(s,hideDemo){
  var eps=EPISODES.filter(function(e){return e.show===s.id});
@@ -260,7 +258,7 @@ function phMockCard(book,label,note,steps){
   (steps?'<div class="ph-steps">'+steps.map(function(s,i){return '<span><b>'+(i+1)+'</b>'+s+'</span>'}).join('')+'</div>':''),
   note);}
 function phBroadcast(){
- return realPodcastHTML('Featured episode — audio, plays now','',true);}
+ return featuredVideoHTML('Featured video — watch now','',true);}
 
 function phPodcastVisual(){
  return phCard('Podcast series','<span class="demobadge">'+SHOWS.length+' series · hosts TBA</span>',
@@ -326,7 +324,7 @@ function phCheckCard(label,badge,items,note){
 function phVisual(v){
  switch(v){
   case 'broadcast':return phBroadcast();
-  case 'video':return realPodcastHTML('Featured episode — audio only','',true);
+  case 'video':return featuredVideoHTML('Featured video — watch now','',true);
   case 'podcasts':return phPodcastVisual();
   case 'episodes':return phPlaylist();
   case 'shows':return phShowRows();
@@ -421,13 +419,13 @@ function phVisual(v){
 function heroSpec(kicker,title){
  var k=kicker.toLowerCase(),t=title.replace(/<[^>]*>/g,'').toLowerCase();
  var S=function(v,ctas,meta){return {v:v,ctas:ctas,meta:meta||[]}};
- if(t==='listen live')return S('broadcast',[['▶ Listen — Audio Episode','scroll:realpod','gold'],['Watch on YouTube ↗','https://www.youtube.com/watch?v=yfNbrC3HJpU','ghost'],['Podcasts','podcasts','ghost']],
-  ['<b>Featured episode</b> · What Now? with Trevor Noah','Guest: <b>Chimamanda Ngozi Adichie</b>','20 March 2025 · 1h 38m']);
- if(t==='watch live')return S('video',[['▶ Listen — Audio Episode','scroll:realpod','gold'],['Watch on YouTube ↗','https://www.youtube.com/watch?v=yfNbrC3HJpU','ghost'],['Podcasts','podcasts','ghost']],
-  ['<b>Real episode</b> · plays now','Host: <b>Trevor Noah</b>','Guest: <b>Chimamanda Ngozi Adichie</b>']);
+ if(t==='listen live')return S('broadcast',[['▶ Watch — Featured Video','scroll:realpod','gold'],['Watch on YouTube ↗','https://www.youtube.com/watch?v=-pBazov_ROc','ghost'],['Podcasts','podcasts','ghost']],
+  ['<b>Featured video</b> · The Waterstones Podcast','Guest: <b>Chimamanda Ngozi Adichie</b>','4 March 2025 · ~20 min']);
+ if(t==='watch live')return S('video',[['▶ Watch — Featured Video','scroll:realpod','gold'],['Watch on YouTube ↗','https://www.youtube.com/watch?v=-pBazov_ROc','ghost'],['Podcasts','podcasts','ghost']],
+  ['<b>Real interview</b> · video · ~20 min','<b>The Waterstones Podcast</b>','Guest: <b>Chimamanda Ngozi Adichie</b>']);
  if(k.indexOf('podcast')>=0||t.indexOf('podcast')>=0)return S('podcasts',
-  [['▶ Listen — Featured Audio Episode','scroll:realpod','gold'],['Watch on YouTube ↗','https://www.youtube.com/watch?v=yfNbrC3HJpU','ghost'],['Book a Podcast Interview','book-interview','ghost']],
-  ['<b>Real featured episode</b> · plays now','<b>'+SHOWS.length+'</b> series in development','Platforms coming soon']);
+  [['▶ Watch — Featured Video','scroll:realpod','gold'],['Watch on YouTube ↗','https://www.youtube.com/watch?v=-pBazov_ROc','ghost'],['Book a Podcast Interview','book-interview','ghost']],
+  ['<b>Real featured interview</b> · video · ~20 min','<b>'+SHOWS.length+'</b> series in development','Platforms coming soon']);
  if(t==='meet our hosts')return S('hosts',[['Browse Programmes','shows','gold'],['Interested in Hosting?','contact:partnerships','ghost']],
   ['<b>'+SHOWS.length+'</b> programmes','Hosts announced per programme']);
  if(k==='shows')return S('shows',[['▶ Listen Live','live','gold'],['Podcasts','podcasts','ghost'],['Weekly Schedule','schedule','ghost']],
@@ -675,7 +673,7 @@ function viewHome(){
  /* 2 intro */
  '<section class="band ivory"><div class="wrap">'+
   chead('Welcome in','Step inside <em>Book Radio</em>','Pull up a chair. Twenty-five real books by living authors — from Chimamanda Ngozi Adichie to Sally Rooney, Kazuo Ishiguro to Colson Whitehead — are discussed and argued over with love, and readers everywhere meet in book clubs that cross time zones.')+
-  realPodcastHTML('Real Podcast — Listen to the Episode','<button class="btn ghost" data-go="podcasts">All Podcasts</button>')+
+  featuredVideoHTML('Featured Video — Watch the Interview','<button class="btn ghost" data-go="podcasts">All Podcasts</button>')+
   '<div class="btnrow" style="justify-content:center;margin-top:22px"><button class="btn gold" data-go="live">Open Live Radio</button>'+
   '<button class="btn outline-dark" data-go="shows">Browse Programmes</button></div>'+
  '</div></section>'+
@@ -780,12 +778,12 @@ function viewHome(){
  '</div></section>'+
  /* 9b podcasts */
  '<section class="band ivory"><div class="wrap">'+
-  chead('Podcasts','Book Radio <em>Podcasts</em>','Start with the real featured episode above — then explore every flagship programme as a podcast series: readings, conversation, poetry and book clubs, planned episode by episode. Spotify and Apple distribution is coming soon.')+
+  chead('Podcasts','Book Radio <em>Podcasts</em>','Start with the real featured video interview above — then explore every flagship programme as a podcast series: readings, conversation, poetry and book clubs, planned episode by episode. Spotify and Apple distribution is coming soon.')+
   '<div class="grid4">'+SHOWS.slice(0,4).map(function(sh){return podcastCard(sh,true)}).join('')+'</div>'+
   '<div class="btnrow" style="justify-content:center;margin-top:34px">'+
   '<button class="btn gold" data-go="podcasts">All Podcast Series &amp; Episodes</button>'+
   '<button class="btn outline-dark" data-go="book-interview">Book a Podcast Interview</button></div>'+
-  '<p style="text-align:center;color:var(--mut);margin-top:18px">Our own episode concepts have dates to be announced · hosts TBA. The featured episode above is real and plays now.</p>'+
+  '<p style="text-align:center;color:var(--mut);margin-top:18px">Our own episode concepts have dates to be announced · hosts TBA. The featured interview above is real and ready to watch.</p>'+
  '</div></section>'+
  /* 10 map (dark) */
  '<section class="band navy"><div class="wrap">'+
@@ -1078,22 +1076,21 @@ function planCard(p){
 
 /* ================= LIVE RADIO / VIDEO ================= */
 function featuredEpisodePanel(){
- return '<div class="nowcard" style="background:var(--navy)"><span class="realbadge"><i aria-hidden="true"></i>Real episode · Plays now</span>'+
- '<h2>The Reality of Fiction</h2>'+
- '<p>Trevor Noah sits down with Chimamanda Ngozi Adichie to talk about <em>Dream Count</em> — the women at its heart, and how invented lives start to feel truer than real ones.</p>'+
- '<dl class="kv" style="color:#d6dde8"><dt style="color:#8fa2ba">Show</dt><dd>What Now? with Trevor Noah</dd>'+
- '<dt style="color:#8fa2ba">Host</dt><dd>Trevor Noah</dd>'+
- '<dt style="color:#8fa2ba">Guest</dt><dd>Chimamanda Ngozi Adichie</dd>'+
- '<dt style="color:#8fa2ba">Published</dt><dd>20 March 2025 · 1h 38m</dd>'+
- '<dt style="color:#8fa2ba">Book</dt><dd>“Dream Count” (Knopf, 2025)</dd></dl>'+
- '<div class="btnrow"><button class="btn gold" data-play-featured>▶ Listen — Audio Episode</button>'+
- '<a class="btn ghost" href="https://www.youtube.com/watch?v=yfNbrC3HJpU" target="_blank" rel="noopener">Watch on YouTube ↗</a>'+
- '<button class="btn ghost" data-go="book:b16">View Dream Count</button></div>'+
- '<p class="meta" style="margin-top:16px">Official audio embedded via Simplecast — a <em>What Now? with Trevor Noah</em> episode, shared here for our readers. It is not a DAMGREATBRAND production, and Adichie has not been interviewed by Book Radio.</p></div>';}
+ return '<div class="nowcard" style="background:var(--navy)"><span class="realbadge"><i aria-hidden="true"></i>Real interview · Video · ~20 min</span>' +
+ '<h2>The Waterstones Interview</h2>' +
+ '<p>Chimamanda Ngozi Adichie talks about <em>Dream Count</em> — why it took a decade to finish, what binds its four women, and what connects them to her readers.</p>' +
+ '<dl class="kv" style="color:#d6dde8"><dt style="color:#8fa2ba">Show</dt><dd>The Waterstones Podcast</dd>' +
+ '<dt style="color:#8fa2ba">Guest</dt><dd>Chimamanda Ngozi Adichie</dd>' +
+ '<dt style="color:#8fa2ba">Published</dt><dd>4 March 2025 · ~20 min</dd>' +
+ '<dt style="color:#8fa2ba">Book</dt><dd>\u201cDream Count\u201d (Knopf, 2025)</dd></dl>' +
+ '<div class="btnrow"><button class="btn gold" data-play-featured>\u25b6 Watch — Featured Video</button>' +
+ '<a class="btn ghost" href="https://www.youtube.com/watch?v=-pBazov_ROc" target="_blank" rel="noopener">Watch on YouTube \u2197</a>' +
+ '<button class="btn ghost" data-go="book:b16">View Dream Count</button></div>' +
+ '<p class="meta" style="margin-top:16px">Video embedded from YouTube — a <em>The Waterstones Podcast</em> interview, shared here for our readers. It is not a DAMGREATBRAND production, and Adichie has not been interviewed by Book Radio.</p></div>';}
 function viewLive(){
- app.innerHTML=pagehero('Live Radio','Listen Live','Start with a real, playable featured episode — Trevor Noah in conversation with Chimamanda Ngozi Adichie — then explore the weekly Book Radio programmes.')+
+ app.innerHTML=pagehero('Live Radio','Listen Live','Start with a real featured video interview — Chimamanda Ngozi Adichie on The Waterstones Podcast, about twenty minutes — then explore the weekly Book Radio programmes.')+
  '<div class="wrap"><div class="tabs"><button class="active">Listen</button><button data-go="live-video">Watch</button><button data-go="schedule">Schedule</button><button data-go="podcasts">Podcasts</button></div>'+
- realPodcastHTML('Featured episode — press play','<button class="btn ghost" data-go="podcasts">All Podcasts</button>')+
+ featuredVideoHTML('Featured video — press play','<button class="btn ghost" data-go="podcasts">All Podcasts</button>')+
  '<div class="grid2" style="align-items:start;margin-top:28px"><div>'+featuredEpisodePanel()+'</div><div>'+
  '<div class="panel"><h2>Coming Up — Dates to Be Announced</h2>'+EVENTS.slice(0,3).map(function(ev){
    return '<div class="schedrow"><div><strong>'+esc(ev.title)+'</strong><br><small style="color:var(--mut)">'+esc(ev.type)+' · date to be announced</small></div>'+
@@ -1107,11 +1104,11 @@ function viewLive(){
 }
 
 function viewLiveVideo(){
- app.innerHTML=pagehero('Featured Episode','Watch Live','Listen to a real featured author conversation now — Trevor Noah with Chimamanda Ngozi Adichie, audio only — with audience chat alongside. Prefer video? The Watch on YouTube link is on the player card.')+
+ app.innerHTML=pagehero('Featured Interview','Watch Live','Watch a real featured author conversation now — Chimamanda Ngozi Adichie on The Waterstones Podcast, about twenty minutes — with audience chat alongside.')+
  '<div class="wrap"><div class="tabs"><button data-go="live">Listen</button><button class="active">Watch</button><button data-go="podcasts">Podcasts</button><button data-go="events">Events</button></div>'+
  '<div class="grid2" style="align-items:start"><div>'+
- realPodcastHTML('Featured episode — audio only','<button class="btn ghost" data-go="podcasts">All Podcasts</button>')+
- '<div class="panel" style="margin-top:18px"><h2>About this episode</h2><p style="color:var(--mut);line-height:1.65">In <em>The Reality of Fiction</em>, Trevor Noah talks with Chimamanda Ngozi Adichie about <em>Dream Count</em> (Knopf, 2025) — Chiamaka, Zikora, Omelogor and Kadiatou, the loves they chose and let go, and why invented lives can feel truer than real ones. Published 20 March 2025 · 1h 38m.</p>'+
+ featuredVideoHTML('Featured video — watch now','<button class="btn ghost" data-go="podcasts">All Podcasts</button>')+
+ '<div class="panel" style="margin-top:18px"><h2>About this interview</h2><p style="color:var(--mut);line-height:1.65">In <em>The Waterstones Interview</em>, Chimamanda Ngozi Adichie talks about <em>Dream Count</em> (Knopf, 2025) — why the novel took a decade to finish, what binds its four women, Chiamaka, Zikora, Omelogor and Kadiatou, and what connects them to her readers. The Waterstones Podcast · 4 March 2025 · ~20 min.</p>'+
  '<div class="btnrow"><button class="btn small gold" data-go="book:b16">View Dream Count</button>'+
  '<button class="btn small light" data-go="author:a11">About Adichie</button></div>'+
  '<div class="reactrow" id="reactions">'+Object.keys(state.reactions).map(function(r){return '<button data-react="'+r+'" aria-label="React '+r+'">'+r+' '+state.reactions[r]+'</button>'}).join('')+'</div></div>'+
@@ -1288,9 +1285,9 @@ function viewEpisodes(){
 }
 function viewPodcasts(){
  var genres=uniq(SHOWS.map(function(s){return s.genre}));
- app.innerHTML=pagehero('Podcasts','Book Radio Podcasts','Start with a real, playable audio episode below — then explore every flagship programme as a podcast series: spotlight readings, literary conversation, poetry and book clubs, planned episode by episode.')+
+ app.innerHTML=pagehero('Podcasts','Book Radio Podcasts','Start with a real featured video interview below — then explore every flagship programme as a podcast series: spotlight readings, literary conversation, poetry and book clubs, planned episode by episode.')+
  '<div class="wrap">'+
- realPodcastHTML('Featured Real Episode','<button class="btn ghost" data-go="book-interview">Book a Podcast Interview</button>')+
+ featuredVideoHTML('Featured Video Interview','<button class="btn ghost" data-go="book-interview">Book a Podcast Interview</button>')+
  '<div class="panel" style="margin-top:28px"><h2 style="margin-top:0">Subscribe — coming soon</h2>'+
  '<div class="platformrow">'+['Spotify','Apple Podcasts','YouTube','RSS Feed'].map(function(p){
    return '<span class="platformchip"><b>'+p+'</b><span class="status warn">Coming soon</span></span>'}).join('')+'</div>'+
@@ -2103,21 +2100,21 @@ searchInput.addEventListener('input',function(){
 var audio=document.getElementById('streamAudio');
 var audioCtx=null,demoNodes=null;
 document.getElementById('pWave').innerHTML=waveHTML(18);
-var FEATURED_TITLE='The Reality of Fiction — Chimamanda Ngozi Adichie on What Now? with Trevor Noah';
-var FEATURED_SUB='Host: Trevor Noah · Guest: Chimamanda Ngozi Adichie · 20 March 2025 · 1h 38m';
+var FEATURED_TITLE='Chimamanda Ngozi Adichie: The Waterstones Interview';
+var FEATURED_SUB='The Waterstones Podcast · Guest: Chimamanda Ngozi Adichie · 4 March 2025 · ~20 min';
 function setNowPlaying(title,sub,mode){
  state.playerMode=mode||'featured';
  document.getElementById('pTitle').textContent=title;
  document.getElementById('pSub').textContent=sub;
  var pd=document.getElementById('pDemo');
- if(pd)pd.textContent=state.playerMode==='concept'?'Episode concept · preview tone':'Featured episode · Real podcast';
+ if(pd)pd.textContent=state.playerMode==='concept'?'Episode concept · preview tone':'Featured video · The Waterstones Podcast';
  syncPlayButtons();}
 function playFeatured(){
  if(state.playerMode!=='featured')setNowPlaying(FEATURED_TITLE,FEATURED_SUB,'featured');
- var frame=document.querySelector('iframe.audio-embed');
- if(!frame){go('live');frame=document.querySelector('iframe.audio-embed');}
+ var frame=document.querySelector('iframe.video-embed');
+ if(!frame){go('live-video');frame=document.querySelector('iframe.video-embed');}
  if(frame){frame.scrollIntoView({behavior:'smooth',block:'center'});
-  toast('Press play in the audio player — The Reality of Fiction, What Now? with Trevor Noah');}
+  toast('Press play on the video — Chimamanda Ngozi Adichie: The Waterstones Interview');}
  syncPlayButtons();}
 function setStreamSource(){
   if(state.streamUrl){audio.src=state.streamUrl}else{audio.removeAttribute('src');audio.load()}
@@ -2160,7 +2157,7 @@ function syncPlayButtons(){
  document.getElementById('pPlay').textContent=pPlaying?'❚❚':'▶';
  document.getElementById('pPlay').setAttribute('aria-label',state.playerMode==='concept'
   ?(state.playing?'Pause episode concept preview':'Play episode concept preview')
-  :(state.featuredPlaying?'Pause the featured episode':'Play the featured episode'));
+  :(state.featuredPlaying?'Pause the featured video':'Watch the featured video'));
  document.getElementById('player').classList.toggle('playing',pPlaying);
  var nc=document.getElementById('nowcard');if(nc)nc.classList.toggle('playing',state.playing);
  document.querySelectorAll('[data-toggle-play]').forEach(function(b){

@@ -1010,7 +1010,7 @@ button.ph-row:hover h3,button.ph-row:hover h4{color:var(--gold2)}
 .ep-row h3{margin:0;font-size:20px;line-height:1.3}
 .ep-row p{margin:3px 0 0;color:var(--mut);font-size:15.5px;line-height:1.5}
 .ep-row .acts{display:flex;gap:8px;flex:none;flex-wrap:wrap;justify-content:flex-end}
-/* real podcast (official audio embed, Simplecast) */
+/* featured video (official YouTube embed, The Waterstones Podcast) */
 .realpod{max-width:920px;margin:0 auto;background:#101f36;border:1px solid #2a405f;border-radius:20px;padding:clamp(22px,4vw,40px);color:#eef2f8;text-align:left;box-shadow:0 30px 60px rgba(11,22,38,.25);min-width:0}
 .realpod-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .realpod-head .eyebrow{margin:0;color:var(--gold2)}
@@ -1028,8 +1028,8 @@ button.ph-row:hover h3,button.ph-row:hover h4{color:var(--gold2)}
 .audiowave{display:flex;align-items:center;gap:3px;height:44px;margin:18px 0 6px;overflow:hidden;width:100%;max-width:100%}
 .audiowave i{flex:1 1 0;min-width:0;height:38%;background:linear-gradient(180deg,var(--gold2),#8a6a25);border-radius:2px}
 .audiowave i:nth-child(3n){height:72%}.audiowave i:nth-child(4n){height:100%}.audiowave i:nth-child(5n){height:55%}.audiowave i:nth-child(7n){height:86%}
-.audiowrap{margin-top:14px}
-.audiowrap iframe{width:100%;height:200px;border:0;border-radius:12px;background:#fff;display:block}
+.videowrap{margin-top:22px;aspect-ratio:16/9;width:100%;max-width:100%;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.videowrap iframe{width:100%;height:100%;border:0;display:block}
 html,body{overflow-x:clip}@media(max-width:760px){.spread,.spread.flip,.split{grid-template-columns:minmax(0,1fr)}.spread>*,.split>*{min-width:0;overflow:hidden}.bookmock-stage{max-width:100%}.bookshadow{max-width:calc(100% - 32px)}.hero h1{font-size:clamp(30px,9.2vw,46px)}.hero-inner{padding-top:18px}.hero .support{margin-bottom:18px}.audiopod{grid-template-columns:minmax(0,1fr)}.audiopod>*{min-width:0}.audiopod .bookmock{width:min(210px,52vw)}.spotcard,.featcard{overflow:hidden;min-width:0}.spotcard .bookmock-stage,.featcard .bookmock-stage,.coverstrip .bookmock-stage{padding:14px 18px 24px}.spotcard .bookmock,.featcard .bookmock,.coverstrip .bookmock{width:min(116px,30vw)}}
 .realpod-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
 .realpod-foot a.btn{text-decoration:none;display:inline-block}
@@ -1040,6 +1040,9 @@ html,body{overflow-x:clip}@media(max-width:760px){.spread,.spread.flip,.split{gr
 .realpod.compact .realpod-desc{font-size:16px;line-height:1.6;margin-bottom:16px}
 .realpod.compact .realpod-foot{margin-top:16px}
 .realpod.compact .realpod-credit{font-size:14px;margin-top:14px}
+.realpod.compact .realpod-foot,.realpod.compact .realpod-credit{display:none}
+.realpod.compact .videowrap{margin-top:16px}
+@media(max-width:760px){.hero-inner{padding-top:8px;padding-bottom:28px}.seasonpill{margin-bottom:2px;padding:5px 12px}.hero h1{font-size:clamp(28px,8.2vw,38px);margin:8px 0 2px;line-height:1.12}.hero .tag{font-size:19px;margin:2px 0 8px}.hero .support{font-size:15.5px;line-height:1.45;margin-bottom:14px}.hero .btnrow .btn{padding:10px 16px}}
 @media(max-width:600px){.realpod{border-radius:16px}.realpod-foot .btn{flex:1 1 auto;text-align:center}}
 @media(max-width:760px){
  .player .livedot{white-space:nowrap;letter-spacing:.14em}
