@@ -652,8 +652,8 @@ footer h3{font-family:"Playfair Display",serif;font-size:20px;letter-spacing:.02
 footer button{font-family:"EB Garamond",Georgia,serif;font-size:17.5px}
 footer p{font-size:17px}
 .iconrow{display:flex;gap:10px;margin:16px 0}
-.iconrow button{width:42px;height:42px;border-radius:50%;border:1px solid #44597a;display:grid;place-items:center;font-size:17px;color:#e8ecf2;padding:0}
-.iconrow button:hover{border-color:var(--gold2);color:var(--gold2)}
+.iconrow button,.iconrow a{width:42px;height:42px;border-radius:50%;border:1px solid #44597a;display:grid;place-items:center;font-size:17px;color:#e8ecf2;padding:0}
+.iconrow button:hover,.iconrow a:hover{border-color:var(--gold2);color:var(--gold2)}
 footer .fine{text-align:center;padding:22px 0 30px}
 /* floating player card */
 .player{left:50%;right:auto;transform:translateX(-50%);width:min(500px,calc(100% - 24px));bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(10,24,48,.97);border:1px solid rgba(193,154,61,.55);border-radius:18px;box-shadow:0 28px 60px rgba(0,0,0,.5);padding-bottom:0}
